@@ -6,6 +6,7 @@ export type Mentor = {
   bio: string;
   avatarUrl: string;
   imageHint: string;
+  rating: number;
 };
 
 export type Course = {

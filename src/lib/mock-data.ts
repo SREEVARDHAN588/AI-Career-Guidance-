@@ -19,6 +19,7 @@ export const mentors: Mentor[] = [
     bio: 'With over 15 years in the field, Evelyn is passionate about mentoring the next generation of AI leaders and helping them navigate the complexities of a tech career.',
     avatarUrl: getImage('mentor1').imageUrl,
     imageHint: getImage('mentor1').imageHint,
+    rating: 4.9,
   },
   {
     id: '2',
@@ -28,6 +29,7 @@ export const mentors: Mentor[] = [
     bio: 'Johnathan has designed and deployed large-scale cloud infrastructures for Fortune 500 companies. He loves talking about serverless tech and DevOps culture.',
     avatarUrl: getImage('mentor2').imageUrl,
     imageHint: getImage('mentor2').imageHint,
+    rating: 4.8,
   },
   {
     id: '3',
@@ -37,6 +39,7 @@ export const mentors: Mentor[] = [
     bio: 'Aisha is a certified ethical hacker dedicated to making the digital world a safer place. She enjoys guiding students into the exciting world of cybersecurity.',
     avatarUrl: getImage('mentor3').imageUrl,
     imageHint: getImage('mentor3').imageHint,
+    rating: 4.9,
   },
   {
     id: '4',
@@ -46,6 +49,7 @@ export const mentors: Mentor[] = [
     bio: 'Marcus believes in creating user-centered products that are both beautiful and functional. He helps aspiring designers build strong portfolios and design-thinking skills.',
     avatarUrl: getImage('mentor4').imageUrl,
     imageHint: getImage('mentor4').imageHint,
+    rating: 4.7,
   },
   {
     id: '5',
@@ -55,6 +59,7 @@ export const mentors: Mentor[] = [
     bio: 'David specializes in automating infrastructure and streamlining development pipelines. He can help you understand the world of containers, orchestration, and continuous delivery.',
     avatarUrl: getImage('mentor5').imageUrl,
     imageHint: getImage('mentor5').imageHint,
+    rating: 4.8,
   },
   {
     id: '6',
@@ -64,6 +69,7 @@ export const mentors: Mentor[] = [
     bio: 'Sophia has launched multiple successful mobile apps from scratch. She provides guidance on product strategy, user feedback, and agile methodologies.',
     avatarUrl: getImage('mentor6').imageUrl,
     imageHint: getImage('mentor6').imageHint,
+    rating: 4.9,
   },
   {
     id: '7',
@@ -73,6 +79,7 @@ export const mentors: Mentor[] = [
     bio: 'With a decade of experience in mobile, Ben is fluent in both native (Swift, Kotlin) and cross-platform (React Native) development. He loves helping people build their first app.',
     avatarUrl: getImage('mentor7').imageUrl,
     imageHint: getImage('mentor7').imageHint,
+    rating: 4.6,
   },
   {
     id: '8',
@@ -82,6 +89,7 @@ export const mentors: Mentor[] = [
     bio: "Olivia turns ideas into interactive worlds. She is an expert in the Unity engine and enjoys mentoring aspiring game developers on game design, physics, and programming.",
     avatarUrl: getImage('mentor8').imageUrl,
     imageHint: getImage('mentor8').imageHint,
+    rating: 4.8,
   },
 ];
 

@@ -15,8 +15,28 @@ import { Badge } from '@/components/ui/badge';
 import { mentors as allMentors } from '@/lib/mock-data';
 import type { Mentor } from '@/lib/types';
 import { getUserProfile } from '@/lib/user-profile';
-import { Search, MessageSquare, Calendar } from 'lucide-react';
+import { Search, Calendar, Star } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+
+const StarRating = ({ rating }: { rating: number }) => {
+  const fullStars = Math.floor(rating);
+  const halfStar = rating % 1 !== 0;
+  const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
+
+  return (
+    <div className="flex items-center gap-1 text-amber-500">
+      {[...Array(fullStars)].map((_, i) => (
+        <Star key={`full-${i}`} className="w-4 h-4 fill-current" />
+      ))}
+      {halfStar && <Star key="half" className="w-4 h-4 fill-current" />}
+      {[...Array(emptyStars)].map((_, i) => (
+        <Star key={`empty-${i}`} className="w-4 h-4 text-muted-foreground" />
+      ))}
+       <span className="text-xs text-muted-foreground ml-1">{rating.toFixed(1)}</span>
+    </div>
+  );
+};
+
 
 export default function MentorsPage() {
   const [mentors, setMentors] = useState<Mentor[]>([]);
@@ -118,7 +138,6 @@ export default function MentorsPage() {
                   <Skeleton className="h-12 w-full" />
                   <div className="flex gap-2 justify-center md:justify-start">
                     <Skeleton className="h-9 w-32" />
-                    <Skeleton className="h-9 w-36" />
                   </div>
                 </div>
               </Card>
@@ -141,7 +160,10 @@ export default function MentorsPage() {
                   />
                 </div>
                 <div className="flex-1 text-center md:text-left">
-                  <CardTitle>{mentor.name}</CardTitle>
+                  <div className="flex flex-col sm:flex-row justify-center md:justify-start items-center gap-2 sm:gap-4 mb-1">
+                     <CardTitle>{mentor.name}</CardTitle>
+                     <StarRating rating={mentor.rating} />
+                  </div>
                   <CardDescription className="text-primary font-medium">
                     {mentor.title}
                   </CardDescription>
@@ -159,10 +181,6 @@ export default function MentorsPage() {
                     <Button size="sm">
                       <Calendar className="mr-2 h-4 w-4" />
                       Book Session
-                    </Button>
-                    <Button size="sm" variant="outline">
-                      <MessageSquare className="mr-2 h-4 w-4" />
-                      Ask Question
                     </Button>
                   </div>
                 </div>
