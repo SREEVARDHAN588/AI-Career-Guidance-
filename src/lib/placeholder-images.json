@@ -4,49 +4,49 @@
       "id": "mentor1",
       "description": "Portrait of a smiling professional woman.",
       "imageUrl": "https://picsum.photos/seed/mentor1/200/200",
-      "imageHint": "professional woman"
+      "imageHint": "professional woman headshot"
     },
     {
       "id": "mentor2",
       "description": "Portrait of a professional man with glasses.",
       "imageUrl": "https://picsum.photos/seed/mentor2/200/200",
-      "imageHint": "professional man"
+      "imageHint": "professional man headshot"
     },
     {
       "id": "mentor3",
       "description": "Headshot of a friendly-looking person.",
       "imageUrl": "https://picsum.photos/seed/mentor3/200/200",
-      "imageHint": "friendly person"
+      "imageHint": "tech mentor"
     },
     {
       "id": "mentor4",
       "description": "Portrait of a senior expert in a suit.",
       "imageUrl": "https://picsum.photos/seed/mentor4/200/200",
-      "imageHint": "senior expert"
+      "imageHint": "corporate headshot"
     },
     {
       "id": "mentor5",
       "description": "Portrait of a DevOps engineer.",
       "imageUrl": "https://picsum.photos/seed/mentor5/200/200",
-      "imageHint": "devops engineer"
+      "imageHint": "software engineer"
     },
     {
       "id": "mentor6",
       "description": "Portrait of a female product manager.",
       "imageUrl": "https://picsum.photos/seed/mentor6/200/200",
-      "imageHint": "product manager"
+      "imageHint": "woman tech professional"
     },
     {
       "id": "mentor7",
       "description": "Portrait of a male mobile developer.",
       "imageUrl": "https://picsum.photos/seed/mentor7/200/200",
-      "imageHint": "mobile developer"
+      "imageHint": "male software developer"
     },
     {
       "id": "mentor8",
       "description": "Portrait of a female game developer.",
       "imageUrl": "https://picsum.photos/seed/mentor8/200/200",
-      "imageHint": "game developer"
+      "imageHint": "female game developer"
     },
     {
       "id": "course1",
