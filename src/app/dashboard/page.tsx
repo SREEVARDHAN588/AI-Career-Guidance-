@@ -29,6 +29,8 @@ import type { SkillSuggesterOutput } from '@/ai/flows/ai-skill-suggester';
 import { Skeleton } from '@/components/ui/skeleton';
 import { getUserProfile } from '@/lib/user-profile';
 import Link from 'next/link';
+import type { Mentor } from '@/lib/types';
+import { getBookedSessions } from '@/lib/sessions';
 
 type UserProfile = ReturnType<typeof getUserProfile>;
 
@@ -41,11 +43,13 @@ export default function DashboardPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [isSkillsLoading, setIsSkillsLoading] = useState(true);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [upcomingSessions, setUpcomingSessions] = useState<Mentor[]>([]);
 
   useEffect(() => {
     // This effect ensures that if the profile is updated on another page,
     // the dashboard reflects the changes upon navigation.
     setUserProfile(getUserProfile());
+    setUpcomingSessions(getBookedSessions());
   }, []);
 
   useEffect(() => {
@@ -88,9 +92,12 @@ export default function DashboardPage() {
     getSkillSuggestions();
   }, [userProfile]);
 
-  const upcomingSessions = [
-    { mentor: 'Dr. Evelyn Reed', topic: 'AI Ethics', date: '2024-08-15' },
-  ];
+  const getNextSessionDate = () => {
+    const today = new Date();
+    // For demonstration, let's assume sessions are "soon"
+    const nextDate = new Date(today.setDate(today.getDate() + 7));
+    return nextDate.toISOString().split('T')[0];
+  };
 
   return (
     <div className="flex-1 w-full bg-muted/40">
@@ -141,7 +148,9 @@ export default function DashboardPage() {
             <CardContent>
               <div className="text-2xl font-bold">{upcomingSessions.length}</div>
               <p className="text-xs text-muted-foreground">
-                Next session on {upcomingSessions[0].date}
+                {upcomingSessions.length > 0
+                  ? `Next session on ${getNextSessionDate()}`
+                  : 'No sessions booked.'}
               </p>
             </CardContent>
           </Card>
@@ -178,19 +187,29 @@ export default function DashboardPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <ul className="space-y-4">
-                {upcomingSessions.map((session, i) => (
-                  <li key={i}>
-                    <div className="font-semibold">{session.topic}</div>
-                    <div className="text-sm text-muted-foreground">
-                      with {session.mentor}
-                    </div>
-                    <div className="text-sm text-muted-foreground">
-                      on {session.date} at 3:00 PM
-                    </div>
-                  </li>
-                ))}
-              </ul>
+              {upcomingSessions.length > 0 ? (
+                <ul className="space-y-4">
+                  {upcomingSessions.map((session, i) => (
+                    <li key={i}>
+                      <div className="font-semibold">{session.specialties[0]} Session</div>
+                      <div className="text-sm text-muted-foreground">
+                        with {session.name}
+                      </div>
+                      <div className="text-sm text-muted-foreground">
+                        on {getNextSessionDate()} at 3:00 PM
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                 <p className="text-sm text-muted-foreground">
+                  You have no upcoming mentorship sessions. Visit the{' '}
+                  <Link href="/mentors" className="underline text-primary">
+                    Find a Mentor
+                  </Link>{' '}
+                  page to book one.
+                </p>
+              )}
             </CardContent>
           </Card>
 

@@ -18,6 +18,7 @@ import { getUserProfile } from '@/lib/user-profile';
 import { Search, Calendar, Star, X } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
+import { getBookedSessionIds, addSession, removeSession } from '@/lib/sessions';
 
 const StarRating = ({ rating }: { rating: number }) => {
   const fullStars = Math.floor(rating);
@@ -54,6 +55,7 @@ export default function MentorsPage() {
   useEffect(() => {
     const userProfile = getUserProfile();
     const { careerGoals } = userProfile;
+    setBookedSessions(getBookedSessionIds());
 
     const lowerCaseGoals = careerGoals.toLowerCase();
 
@@ -91,7 +93,8 @@ export default function MentorsPage() {
   };
   
   const handleBookSession = (mentorId: string) => {
-    setBookedSessions((prev) => [...prev, mentorId]);
+    addSession(mentorId);
+    setBookedSessions(getBookedSessionIds());
     toast({
       title: 'Session Booked!',
       description: "You'll receive an email confirmation shortly.",
@@ -99,7 +102,8 @@ export default function MentorsPage() {
   };
 
   const handleUnbookSession = (mentorId: string) => {
-    setBookedSessions((prev) => prev.filter((id) => id !== mentorId));
+    removeSession(mentorId);
+    setBookedSessions(getBookedSessionIds());
     toast({
       title: 'Session Canceled',
       description: 'Your session has been successfully canceled.',
