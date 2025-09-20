@@ -1,22 +1,67 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { mentors } from '@/lib/mock-data';
+import { mentors as allMentors } from '@/lib/mock-data';
+import type { Mentor } from '@/lib/types';
+import { getUserProfile } from '@/lib/user-profile';
 import { Search, MessageSquare, Calendar } from 'lucide-react';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function MentorsPage() {
+  const [mentors, setMentors] = useState<Mentor[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [header, setHeader] = useState({
+    title: 'Find Your Mentor',
+    description:
+      'Connect with experienced professionals who can guide you on your career journey.',
+  });
+
+  useEffect(() => {
+    const userProfile = getUserProfile();
+    const { careerGoals } = userProfile;
+
+    const lowerCaseGoals = careerGoals.toLowerCase();
+
+    // Filter mentors whose specialties are included in the career goals string.
+    const recommendedMentors = allMentors.filter((mentor) =>
+      mentor.specialties.some((spec) =>
+        lowerCaseGoals.includes(spec.toLowerCase())
+      )
+    );
+
+    if (recommendedMentors.length > 0) {
+      setMentors(recommendedMentors);
+      setHeader({
+        title: 'Mentors Recommended For You',
+        description: `Based on your goal to become a "${careerGoals}", we think you'll find these mentors helpful.`,
+      });
+    } else {
+      // If no specific mentors match, show all of them.
+      setMentors(allMentors);
+    }
+    setIsLoading(false);
+  }, []);
+
   return (
     <div className="flex-1 w-full bg-muted/40">
       <main className="container mx-auto px-4 py-8 md:py-12">
         <header className="text-center mb-12">
           <h1 className="text-4xl font-bold tracking-tight font-headline">
-            Find Your Mentor
+            {header.title}
           </h1>
           <p className="text-muted-foreground max-w-2xl mx-auto mt-2">
-            Connect with experienced professionals who can guide you on your
-            career journey.
+            {header.description}
           </p>
         </header>
 
@@ -30,50 +75,76 @@ export default function MentorsPage() {
           </div>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-1 lg:grid-cols-2">
-          {mentors.map((mentor) => (
-            <Card
-              key={mentor.id}
-              className="flex flex-col md:flex-row items-start p-6 gap-6 hover:shadow-lg transition-shadow"
-            >
-              <div className="relative h-24 w-24 md:h-32 md:w-32 rounded-full overflow-hidden flex-shrink-0 mx-auto md:mx-0">
-                <Image
-                  src={mentor.avatarUrl}
-                  alt={`Portrait of ${mentor.name}`}
-                  fill
-                  className="object-cover"
-                  data-ai-hint={mentor.imageHint}
-                />
-              </div>
-              <div className="flex-1 text-center md:text-left">
-                <CardTitle>{mentor.name}</CardTitle>
-                <CardDescription className="text-primary font-medium">
-                  {mentor.title}
-                </CardDescription>
-                <div className="my-3 flex flex-wrap gap-2 justify-center md:justify-start">
-                  {mentor.specialties.map((spec) => (
-                    <Badge key={spec} variant="secondary">
-                      {spec}
-                    </Badge>
-                  ))}
+        {isLoading ? (
+          <div className="grid gap-8 md:grid-cols-1 lg:grid-cols-2">
+            {[...Array(4)].map((_, i) => (
+              <Card
+                key={i}
+                className="flex flex-col md:flex-row items-start p-6 gap-6"
+              >
+                <Skeleton className="h-24 w-24 md:h-32 md:w-32 rounded-full flex-shrink-0 mx-auto md:mx-0" />
+                <div className="flex-1 space-y-3 text-center md:text-left">
+                  <Skeleton className="h-6 w-1/2 mx-auto md:mx-0" />
+                  <Skeleton className="h-4 w-1/3 mx-auto md:mx-0" />
+                  <div className="flex flex-wrap gap-2 justify-center md:justify-start">
+                    <Skeleton className="h-6 w-16" />
+                    <Skeleton className="h-6 w-20" />
+                  </div>
+                  <Skeleton className="h-12 w-full" />
+                  <div className="flex gap-2 justify-center md:justify-start">
+                    <Skeleton className="h-9 w-32" />
+                    <Skeleton className="h-9 w-36" />
+                  </div>
                 </div>
-                <p className="text-sm text-muted-foreground mb-4">
-                  {mentor.bio}
-                </p>
-                <div className="flex gap-2 justify-center md:justify-start">
-                  <Button size="sm">
-                    <Calendar className="mr-2 h-4 w-4" />
-                    Book Session
-                  </Button>
-                  <Button size="sm" variant="outline">
-                    <MessageSquare className="mr-2 h-4 w-4" />
-                    Ask Question
-                  </Button>
+              </Card>
+            ))}
+          </div>
+        ) : (
+          <div className="grid gap-8 md:grid-cols-1 lg:grid-cols-2">
+            {mentors.map((mentor) => (
+              <Card
+                key={mentor.id}
+                className="flex flex-col md:flex-row items-start p-6 gap-6 hover:shadow-lg transition-shadow"
+              >
+                <div className="relative h-24 w-24 md:h-32 md:w-32 rounded-full overflow-hidden flex-shrink-0 mx-auto md:mx-0">
+                  <Image
+                    src={mentor.avatarUrl}
+                    alt={`Portrait of ${mentor.name}`}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={mentor.imageHint}
+                  />
                 </div>
-              </div>
-            </Card>
-          ))}
-        </div>
+                <div className="flex-1 text-center md:text-left">
+                  <CardTitle>{mentor.name}</CardTitle>
+                  <CardDescription className="text-primary font-medium">
+                    {mentor.title}
+                  </CardDescription>
+                  <div className="my-3 flex flex-wrap gap-2 justify-center md:justify-start">
+                    {mentor.specialties.map((spec) => (
+                      <Badge key={spec} variant="secondary">
+                        {spec}
+                      </Badge>
+                    ))}
+                  </div>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    {mentor.bio}
+                  </p>
+                  <div className="flex gap-2 justify-center md:justify-start">
+                    <Button size="sm">
+                      <Calendar className="mr-2 h-4 w-4" />
+                      Book Session
+                    </Button>
+                    <Button size="sm" variant="outline">
+                      <MessageSquare className="mr-2 h-4 w-4" />
+                      Ask Question
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+        )}
       </main>
     </div>
   );
