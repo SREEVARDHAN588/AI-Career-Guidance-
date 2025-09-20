@@ -4,12 +4,11 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, Compass, LogOut } from 'lucide-react';
+import { Menu, Compass, LogOut, User } from 'lucide-react';
 
 const navLinks = [
   { href: '/home', label: 'Home' },
   { href: '/dashboard', label: 'Dashboard' },
-  { href: '/profile', label: 'Profile' },
   { href: '/mentors', label: 'Find a Mentor' },
   { href: '/q-and-a', label: 'Q&A' },
 ];
@@ -85,15 +84,26 @@ export function Header() {
                   <span className="font-bold">CareerCompass AI</span>
                 </Link>
                 {isAuthenticated && (
-                   <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={handleLogout}
-                      className="hover:bg-primary/50"
-                    >
-                      <LogOut className="h-5 w-5" />
-                      <span className="sr-only">Logout</span>
-                    </Button>
+                   <div className="flex items-center gap-2">
+                     <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => router.push('/profile')}
+                        className="hover:bg-primary/50"
+                      >
+                        <User className="h-5 w-5" />
+                        <span className="sr-only">Profile</span>
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={handleLogout}
+                        className="hover:bg-primary/50"
+                      >
+                        <LogOut className="h-5 w-5" />
+                        <span className="sr-only">Logout</span>
+                      </Button>
+                   </div>
                 )}
               </div>
               <div className="flex flex-col space-y-3">
@@ -108,6 +118,12 @@ export function Header() {
                         {label}
                       </Link>
                     ))}
+                     <Link
+                        href='/profile'
+                        className="text-primary-foreground/70 hover:text-primary-foreground"
+                      >
+                        Profile
+                      </Link>
                   </>
                 ) : (
                   <>
@@ -144,13 +160,17 @@ export function Header() {
 
         <div className="flex items-center justify-end space-x-2 md:flex-1">
           {isAuthenticated ? (
-            <Button
-              onClick={handleLogout}
-              variant="secondary"
-              className="hidden md:inline-flex"
-            >
-              Logout
-            </Button>
+            <div className="hidden md:flex items-center gap-2">
+                <Button variant="ghost" asChild className="hover:bg-primary/50">
+                  <Link href="/profile">Profile</Link>
+                </Button>
+                <Button
+                  onClick={handleLogout}
+                  variant="secondary"
+                >
+                  Logout
+                </Button>
+            </div>
           ) : (
             <div className="hidden md:flex items-center gap-2">
               <Button variant="ghost" asChild className="hover:bg-primary/50">
