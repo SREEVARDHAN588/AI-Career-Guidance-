@@ -56,15 +56,18 @@ const progressAnalyzerFlow = ai.defineFlow(
     }
     
     const {output} = await ai.generate({
-      prompt: `You are an expert career counselor AI. Analyze the user's skills in relation to their career goal and estimate their progress as a percentage.
-      
-      User's Career Goal: "${input.careerGoal}"
-      User's Skills: ${input.skills.join(', ')}
+      prompt: `You are an expert career counselor AI. Your task is to analyze a user's skills in relation to their stated career goal and provide an estimated progress percentage.
 
-      1.  **Progress Percentage**: Based on these skills, estimate a progress percentage (0-100). Consider both the quantity and relevance of the skills. A few highly relevant skills might be worth more than many irrelevant ones. For example, for a "Data Scientist" goal, skills like 'Python', 'SQL', and 'Machine Learning' are very important.
-      2.  **Feedback**: Provide a short, one-sentence feedback message.
-      
-      Provide only the JSON output.`,
+User's Career Goal: "${input.careerGoal}"
+User's Skills: ${input.skills.join(', ')}
+
+Critically evaluate the provided skills. Determine their relevance and importance to the specified career goal. A few highly relevant skills should result in a higher progress percentage than many unrelated skills. For example, for a "Data Scientist" goal, skills like 'Python', 'SQL', and 'Machine Learning' are critical and should weigh heavily.
+
+Based on this analysis, provide:
+1.  **Progress Percentage**: An integer from 0 to 100 representing the estimated progress towards the career goal.
+2.  **Feedback**: A short, one-sentence encouraging feedback message.
+
+Provide only the JSON output.`,
       output: {
         schema: ProgressAnalyzerOutputSchema,
       },
