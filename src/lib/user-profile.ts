@@ -38,9 +38,3 @@ export function updateUserProfile(newProfile: typeof defaultProfile) {
      console.error("Failed to save user profile to localStorage", error);
   }
 }
-
-// Export a getter that can be used throughout the app.
-// Note: Direct export of `userProfile` is removed to ensure data is always fresh from localStorage.
-Object.defineProperty(exports, "userProfile", {
-    get: getUserProfile
-});
