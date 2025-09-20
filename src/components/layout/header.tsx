@@ -144,7 +144,7 @@ function HeaderContent() {
                     </SheetContent>
                 </Sheet>
 
-                <div className="flex flex-1 items-center justify-center md:hidden">
+                <div className="flex flex-1 items-center justify-end md:hidden">
                     <Link
                         href={isAuthenticated ? '/home' : '/sign-in'}
                         className="flex items-center space-x-2"
