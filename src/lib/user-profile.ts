@@ -7,6 +7,7 @@ export let userProfile = {
   email: 'm@example.com',
   careerGoal: 'To become a Data Scientist specializing in Natural Language Processing.',
   skills: ['Python', 'Data Analysis', 'Machine Learning', 'SQL', 'Problem Solving'],
+  careerGoals: 'To become a Data Scientist specializing in Natural Language Processing.',
 };
 
 export function updateUserProfile(newProfile: typeof userProfile) {
