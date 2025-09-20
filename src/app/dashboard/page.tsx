@@ -19,15 +19,22 @@ import { Badge } from '@/components/ui/badge';
 import { useEffect, useState } from 'react';
 import { analyzeProgressAction } from '@/lib/actions';
 import { Skeleton } from '@/components/ui/skeleton';
-import { userProfile } from '@/lib/user-profile';
+import { getUserProfile } from '@/lib/user-profile';
 
 export default function DashboardPage() {
   const [progress, setProgress] = useState(0);
   const [progressFeedback, setProgressFeedback] = useState("Analyzing your profile...");
   const [isLoading, setIsLoading] = useState(true);
+  const [userProfile, setUserProfile] = useState(getUserProfile());
 
-  // Data that would typically come from a user's profile
-  const { careerGoal, skills } = userProfile;
+  useEffect(() => {
+    // This effect ensures that if the profile is updated on another page,
+    // the dashboard reflects the changes upon navigation.
+    setUserProfile(getUserProfile());
+  }, []);
+
+
+  const { careerGoal, skills, careerGoals } = userProfile;
   
   const upcomingSessions = [
     { mentor: 'Dr. Evelyn Reed', topic: 'AI Ethics', date: '2024-08-15' },
@@ -36,22 +43,20 @@ export default function DashboardPage() {
   useEffect(() => {
     async function getProgress() {
       setIsLoading(true);
-      const result = await analyzeProgressAction({ careerGoal, skills });
+      // Use careerGoals from the user's profile
+      const result = await analyzeProgressAction({ careerGoal: careerGoals, skills });
       if (result.success && result.data) {
         setProgress(result.data.progressPercentage);
         setProgressFeedback(result.data.feedback);
       } else {
-        // Handle error case, maybe show a default state
         setProgress(0);
         setProgressFeedback("Could not analyze progress.");
       }
       setIsLoading(false);
     }
-    // Passing skills as a dependency to re-run the effect if they change.
-    // For this prototype, it won't re-run unless we navigate away and back,
-    // but this is good practice for a real app.
+    
     getProgress();
-  }, [careerGoal, skills]);
+  }, [careerGoals, skills]);
 
 
   return (

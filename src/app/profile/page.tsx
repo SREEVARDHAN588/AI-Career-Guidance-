@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -15,35 +15,39 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { User, Edit, Save, X, Plus } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { userProfile, updateUserProfile } from '@/lib/user-profile';
+import { getUserProfile, updateUserProfile } from '@/lib/user-profile';
 
-type ProfileData = typeof userProfile;
+type ProfileData = ReturnType<typeof getUserProfile>;
 
 export default function ProfilePage() {
   const { toast } = useToast();
   const [isEditing, setIsEditing] = useState(false);
-  // This local state now manages the form data while editing
-  const [formData, setFormData] = useState<ProfileData>({ ...userProfile });
+  const [profile, setProfile] = useState<ProfileData>(getUserProfile());
+  const [formData, setFormData] = useState<ProfileData>(profile);
   const [newSkill, setNewSkill] = useState('');
+
+  useEffect(() => {
+    // When the component mounts, load the profile.
+    const currentProfile = getUserProfile();
+    setProfile(currentProfile);
+    setFormData(currentProfile);
+  }, []);
+  
 
   const handleUpdateProfile = (e: React.FormEvent) => {
     e.preventDefault();
-    // Update the shared profile data
     updateUserProfile(formData);
+    setProfile(formData); // Update the read-only view
     setIsEditing(false);
     toast({
       title: 'Profile Updated',
       description: 'Your information has been successfully saved.',
     });
-    // Force a re-render to show the updated data in read-only mode,
-    // though state management libraries would handle this better.
-    setFormData({ ...formData });
   };
 
   const handleCancel = () => {
     setIsEditing(false);
-    // Reset form data to the original shared profile data
-    setFormData({ ...userProfile });
+    setFormData(profile); // Reset form to last saved state
   };
 
   const handleInputChange = (
@@ -67,7 +71,7 @@ export default function ProfilePage() {
     }));
   };
   
-  const currentProfile = isEditing ? formData : userProfile;
+  const currentProfile = isEditing ? formData : profile;
 
   return (
     <div className="flex-1 w-full bg-muted/40">
