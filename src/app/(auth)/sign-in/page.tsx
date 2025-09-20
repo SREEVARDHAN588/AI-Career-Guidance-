@@ -28,7 +28,7 @@ export default function SignInPage() {
       <div className="text-center mb-6">
         <div className="inline-flex items-center space-x-2">
           <Compass className="h-8 w-8 text-primary" />
-          <span className="text-2xl font-bold text-primary">CareerCompass AI</span>
+          <span className="text-2xl font-bold text-primary">FutureForge AI</span>
         </div>
       </div>
       <Card>

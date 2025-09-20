@@ -6,7 +6,7 @@ import { Footer } from '@/components/layout/footer';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'CareerCompass AI',
+  title: 'FutureForge AI',
   description: 'AI-driven career guidance to help you find your path.',
 };
 

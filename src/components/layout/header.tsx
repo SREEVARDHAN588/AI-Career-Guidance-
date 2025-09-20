@@ -52,7 +52,7 @@ function HeaderContent() {
                     >
                         <Compass className="h-6 w-6" />
                         <span className="hidden font-bold sm:inline-block">
-                            CareerCompass AI
+                            FutureForge AI
                         </span>
                     </Link>
                     {desktopNavLinks}
@@ -80,30 +80,8 @@ function HeaderContent() {
                                 className="flex items-center space-x-2"
                             >
                                 <Compass className="h-6 w-6" />
-                                <span className="font-bold">CareerCompass AI</span>
+                                <span className="font-bold">FutureForge AI</span>
                             </Link>
-                            {isAuthenticated && (
-                                <div className="flex items-center gap-2">
-                                    <Button
-                                        variant="ghost"
-                                        size="icon"
-                                        onClick={() => router.push('/profile')}
-                                        className="hover:bg-primary/50"
-                                    >
-                                        <User className="h-5 w-5" />
-                                        <span className="sr-only">Profile</span>
-                                    </Button>
-                                     <Button
-                                        variant="ghost"
-                                        size="icon"
-                                        onClick={handleLogout}
-                                        className="hover:bg-primary/50"
-                                    >
-                                        <LogOut className="h-5 w-5" />
-                                        <span className="sr-only">Logout</span>
-                                    </Button>
-                                </div>
-                            )}
                         </div>
                         <div className="flex flex-col space-y-3">
                             {isAuthenticated ? (
@@ -144,13 +122,13 @@ function HeaderContent() {
                     </SheetContent>
                 </Sheet>
 
-                <div className="flex flex-1 items-center justify-end md:hidden">
+                <div className="flex flex-1 items-center justify-end space-x-2 md:hidden">
                     <Link
                         href={isAuthenticated ? '/home' : '/sign-in'}
                         className="flex items-center space-x-2"
                     >
                         <Compass className="h-6 w-6" />
-                        <span className="font-bold">CareerCompass AI</span>
+                        <span className="font-bold">FutureForge AI</span>
                     </Link>
                 </div>
 
@@ -158,14 +136,23 @@ function HeaderContent() {
                 <div className="flex items-center justify-end space-x-2">
                     {isAuthenticated ? (
                         <div className="hidden md:flex items-center gap-2">
-                            <Button variant="ghost" asChild className="hover:bg-primary/50">
-                                <Link href="/profile">Profile</Link>
-                            </Button>
-                            <Button
-                                onClick={handleLogout}
-                                variant="secondary"
+                             <Button
+                                variant="ghost"
+                                size="icon"
+                                onClick={() => router.push('/profile')}
+                                className="hover:bg-primary/50"
                             >
-                                Logout
+                                <User className="h-5 w-5" />
+                                <span className="sr-only">Profile</span>
+                            </Button>
+                             <Button
+                                variant="ghost"
+                                size="icon"
+                                onClick={handleLogout}
+                                className="hover:bg-primary/50"
+                            >
+                                <LogOut className="h-5 w-5" />
+                                <span className="sr-only">Logout</span>
                             </Button>
                         </div>
                     ) : (
