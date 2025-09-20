@@ -1,4 +1,7 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, Compass } from 'lucide-react';
@@ -10,7 +13,21 @@ const navLinks = [
   { href: '/q-and-a', label: 'Q&A' },
 ];
 
+const authenticatedRoutes = ['/dashboard', '/profile', '/mentors', '/q-and-a'];
+
 export function Header() {
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const isAuthenticated = authenticatedRoutes.some((route) =>
+    pathname.startsWith(route)
+  );
+
+  const handleLogout = () => {
+    // In a real app, you would clear the user's session here.
+    router.push('/sign-in');
+  };
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-primary text-primary-foreground">
       <div className="container flex h-14 items-center">
@@ -58,18 +75,31 @@ export function Header() {
                     {label}
                   </Link>
                 ))}
+                 {isAuthenticated && (
+                  <Button variant="secondary" onClick={handleLogout} className="mt-4">
+                    Logout
+                  </Button>
+                )}
               </div>
             </SheetContent>
           </Sheet>
         </div>
 
         <div className="flex flex-1 items-center justify-end space-x-2">
-          <Button variant="ghost" asChild className="hover:bg-primary/50">
-            <Link href="/sign-in">Sign In</Link>
-          </Button>
-          <Button asChild variant="secondary">
-            <Link href="/sign-up">Sign Up</Link>
-          </Button>
+          {isAuthenticated ? (
+            <Button onClick={handleLogout} variant="secondary">
+              Logout
+            </Button>
+          ) : (
+            <>
+              <Button variant="ghost" asChild className="hover:bg-primary/50">
+                <Link href="/sign-in">Sign In</Link>
+              </Button>
+              <Button asChild variant="secondary">
+                <Link href="/sign-up">Sign Up</Link>
+              </Button>
+            </>
+          )}
         </div>
       </div>
     </header>
