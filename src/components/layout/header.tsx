@@ -59,83 +59,90 @@ function HeaderContent() {
                 </div>
 
                 {/* Mobile Nav */}
-                <div className="flex items-center md:hidden">
-                    <Sheet>
-                        <SheetTrigger asChild>
-                            <Button
-                                variant="ghost"
-                                size="icon"
-                                className="hover:bg-primary/50"
-                            >
-                                <Menu className="h-5 w-5" />
-                                <span className="sr-only">Toggle Menu</span>
-                            </Button>
-                        </SheetTrigger>
-                        <SheetContent
-                            side="left"
-                            className="bg-primary text-primary-foreground"
+                <Sheet>
+                    <SheetTrigger asChild>
+                        <Button
+                            variant="ghost"
+                            size="icon"
+                            className="hover:bg-primary/50 md:hidden"
                         >
-                            <div className="flex justify-between items-center mb-6">
-                                <Link
-                                    href={isAuthenticated ? '/home' : '/sign-in'}
-                                    className="flex items-center space-x-2"
-                                >
-                                    <Compass className="h-6 w-6" />
-                                    <span className="font-bold">CareerCompass AI</span>
-                                </Link>
-                                {isAuthenticated && (
-                                    <div className="flex items-center gap-2">
-                                        <Button
-                                            variant="ghost"
-                                            size="icon"
-                                            onClick={() => router.push('/profile')}
-                                            className="hover:bg-primary/50"
-                                        >
-                                            <User className="h-5 w-5" />
-                                            <span className="sr-only">Profile</span>
-                                        </Button>
-                                    </div>
-                                )}
-                            </div>
-                            <div className="flex flex-col space-y-3">
-                                {isAuthenticated ? (
-                                    <>
-                                        {navLinks.map(({ href, label }) => (
-                                            <Link
-                                                key={label}
-                                                href={href}
-                                                className="text-primary-foreground/70 hover:text-primary-foreground"
-                                            >
-                                                {label}
-                                            </Link>
-                                        ))}
+                            <Menu className="h-5 w-5" />
+                            <span className="sr-only">Toggle Menu</span>
+                        </Button>
+                    </SheetTrigger>
+                    <SheetContent
+                        side="left"
+                        className="bg-primary text-primary-foreground"
+                    >
+                        <div className="flex justify-between items-center mb-6">
+                            <Link
+                                href={isAuthenticated ? '/home' : '/sign-in'}
+                                className="flex items-center space-x-2"
+                            >
+                                <Compass className="h-6 w-6" />
+                                <span className="font-bold">CareerCompass AI</span>
+                            </Link>
+                            {isAuthenticated && (
+                                <div className="flex items-center gap-2">
+                                    <Button
+                                        variant="ghost"
+                                        size="icon"
+                                        onClick={() => router.push('/profile')}
+                                        className="hover:bg-primary/50"
+                                    >
+                                        <User className="h-5 w-5" />
+                                        <span className="sr-only">Profile</span>
+                                    </Button>
+                                     <Button
+                                        variant="ghost"
+                                        size="icon"
+                                        onClick={handleLogout}
+                                        className="hover:bg-primary/50"
+                                    >
+                                        <LogOut className="h-5 w-5" />
+                                        <span className="sr-only">Logout</span>
+                                    </Button>
+                                </div>
+                            )}
+                        </div>
+                        <div className="flex flex-col space-y-3">
+                            {isAuthenticated ? (
+                                <>
+                                    {navLinks.map(({ href, label }) => (
                                         <Link
-                                            href='/profile'
+                                            key={label}
+                                            href={href}
                                             className="text-primary-foreground/70 hover:text-primary-foreground"
                                         >
-                                            Profile
+                                            {label}
                                         </Link>
-                                    </>
-                                ) : (
-                                    <>
-                                        <Link
-                                            href="/sign-in"
-                                            className="text-primary-foreground/70 hover:text-primary-foreground"
-                                        >
-                                            Sign In
-                                        </Link>
-                                        <Link
-                                            href="/sign-up"
-                                            className="text-primary-foreground/70 hover:text-primary-foreground"
-                                        >
-                                            Sign Up
-                                        </Link>
-                                    </>
-                                )}
-                            </div>
-                        </SheetContent>
-                    </Sheet>
-                </div>
+                                    ))}
+                                    <Link
+                                        href='/profile'
+                                        className="text-primary-foreground/70 hover:text-primary-foreground"
+                                    >
+                                        Profile
+                                    </Link>
+                                </>
+                            ) : (
+                                <>
+                                    <Link
+                                        href="/sign-in"
+                                        className="text-primary-foreground/70 hover:text-primary-foreground"
+                                    >
+                                        Sign In
+                                    </Link>
+                                    <Link
+                                        href="/sign-up"
+                                        className="text-primary-foreground/70 hover:text-primary-foreground"
+                                    >
+                                        Sign Up
+                                    </Link>
+                                </>
+                            )}
+                        </div>
+                    </SheetContent>
+                </Sheet>
 
                 <div className="flex flex-1 items-center justify-center md:hidden">
                     <Link
@@ -168,20 +175,6 @@ function HeaderContent() {
                             </Button>
                             <Button asChild variant="secondary">
                                 <Link href="/sign-up">Sign Up</Link>
-                            </Button>
-                        </div>
-                    )}
-
-                    {isAuthenticated && (
-                        <div className="flex md:hidden">
-                             <Button
-                                variant="ghost"
-                                size="icon"
-                                onClick={handleLogout}
-                                className="hover:bg-primary/50"
-                            >
-                                <LogOut className="h-5 w-5" />
-                                <span className="sr-only">Logout</span>
                             </Button>
                         </div>
                     )}
