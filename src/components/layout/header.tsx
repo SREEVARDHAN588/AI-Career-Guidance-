@@ -14,7 +14,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-primary text-primary-foreground">
       <div className="container flex h-14 items-center">
         <div className="mr-4 hidden md:flex">
-          <Link href="/" className="mr-6 flex items-center space-x-2">
+          <Link href="/home" className="mr-6 flex items-center space-x-2">
             <Compass className="h-6 w-6" />
             <span className="hidden font-bold sm:inline-block">
               CareerCompass AI
@@ -43,7 +43,7 @@ export function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent side="left" className="bg-primary text-primary-foreground">
-              <Link href="/" className="mb-6 flex items-center space-x-2">
+              <Link href="/home" className="mb-6 flex items-center space-x-2">
                 <Compass className="h-6 w-6" />
                 <span className="font-bold">CareerCompass AI</span>
               </Link>
