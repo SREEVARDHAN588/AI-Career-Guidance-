@@ -53,7 +53,7 @@ const generateRoadmapFlow = ai.defineFlow(
 
 User's Career Goals: "${input.careerGoals}"
 
-Suggest 3-5 real, high-quality YouTube "roadmap" videos that would be beneficial. For each video, provide the video title, a valid YouTube URL, and a realistic but generated view and like count (e.g., "1.5M views", "62K likes"). Focus on videos that explicitly use the term "roadmap" in their title or description. IMPORTANT: The youtubeUrl MUST be a real, working, publicly accessible YouTube video URL. If you cannot find any real videos, return an empty array for this field.`,
+Suggest 3-5 real, high-quality YouTube "roadmap" videos that would be beneficial. For each video, provide the video title, a valid YouTube URL, and a realistic but generated view and like count (e.g., "1.5M views", "62K likes"). Focus on videos that explicitly use the term "roadmap" in their title or description. IMPORTANT: The youtubeUrl MUST be a real, working, publicly accessible YouTube video URL. Do not invent videos. If you cannot find any real videos, you MUST return an empty array for the 'roadmapVideos' field.`,
       output: {
         schema: RoadmapOutputSchema,
       },
