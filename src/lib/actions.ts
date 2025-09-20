@@ -15,6 +15,11 @@ import {
   type ProgressAnalyzerInput,
   type ProgressAnalyzerOutput,
 } from '@/ai/flows/ai-progress-analyzer';
+import {
+  suggestSkills,
+  type SkillSuggesterInput,
+  type SkillSuggesterOutput,
+} from '@/ai/flows/ai-skill-suggester';
 
 type ActionResult<T> = {
   success: boolean;
@@ -63,6 +68,21 @@ export async function analyzeProgressAction(
     return {
       success: false,
       error: 'An unexpected error occurred while analyzing your progress. Please try again later.',
+    };
+  }
+}
+
+export async function suggestSkillsAction(
+  input: SkillSuggesterInput
+): Promise<ActionResult<SkillSuggesterOutput>> {
+  try {
+    const output = await suggestSkills(input);
+    return { success: true, data: output };
+  } catch (error) {
+    console.error('Error suggesting skills:', error);
+    return {
+      success: false,
+      error: 'An unexpected error occurred while suggesting skills. Please try again later.',
     };
   }
 }

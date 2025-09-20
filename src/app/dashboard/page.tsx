@@ -7,26 +7,41 @@ import {
   CardTitle,
   CardDescription,
 } from '@/components/ui/card';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
 import { Progress } from '@/components/ui/progress';
 import {
-  CheckCircle,
   Clock,
   Users,
   TrendingUp,
   Activity,
+  Lightbulb,
+  Youtube,
+  Eye,
+  ThumbsUp,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { useEffect, useState } from 'react';
-import { analyzeProgressAction } from '@/lib/actions';
+import { analyzeProgressAction, suggestSkillsAction } from '@/lib/actions';
+import type { SkillSuggesterOutput } from '@/ai/flows/ai-skill-suggester';
 import { Skeleton } from '@/components/ui/skeleton';
 import { getUserProfile } from '@/lib/user-profile';
+import Link from 'next/link';
 
 type UserProfile = ReturnType<typeof getUserProfile>;
 
 export default function DashboardPage() {
   const [progress, setProgress] = useState(0);
-  const [progressFeedback, setProgressFeedback] = useState("Analyzing your profile...");
+  const [progressFeedback, setProgressFeedback] =
+    useState('Analyzing your profile...');
+  const [skillSuggestions, setSkillSuggestions] =
+    useState<SkillSuggesterOutput | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isSkillsLoading, setIsSkillsLoading] = useState(true);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
 
   useEffect(() => {
@@ -35,35 +50,49 @@ export default function DashboardPage() {
     setUserProfile(getUserProfile());
   }, []);
 
-
   useEffect(() => {
     if (!userProfile) return;
 
     const { skills, careerGoals } = userProfile;
-    
+
     async function getProgress() {
       setIsLoading(true);
-      // Use careerGoals from the user's profile
-      const result = await analyzeProgressAction({ careerGoal: careerGoals, skills });
+      const result = await analyzeProgressAction({
+        careerGoal: careerGoals,
+        skills,
+      });
       if (result.success && result.data) {
         setProgress(result.data.progressPercentage);
         setProgressFeedback(result.data.feedback);
       } else {
         setProgress(0);
-        setProgressFeedback("Could not analyze progress.");
+        setProgressFeedback('Could not analyze progress.');
       }
       setIsLoading(false);
     }
-    
+
+    async function getSkillSuggestions() {
+      setIsSkillsLoading(true);
+      const result = await suggestSkillsAction({
+        careerGoal: careerGoals,
+        currentSkills: skills,
+      });
+      if (result.success && result.data) {
+        setSkillSuggestions(result.data);
+      } else {
+        // Handle error case
+        setSkillSuggestions(null);
+      }
+      setIsSkillsLoading(false);
+    }
+
     getProgress();
+    getSkillSuggestions();
   }, [userProfile]);
 
   const upcomingSessions = [
     { mentor: 'Dr. Evelyn Reed', topic: 'AI Ethics', date: '2024-08-15' },
   ];
-
-  const skills = userProfile?.skills || [];
-
 
   return (
     <div className="flex-1 w-full bg-muted/40">
@@ -118,6 +147,28 @@ export default function DashboardPage() {
               </p>
             </CardContent>
           </Card>
+
+          <Card>
+             <CardHeader className="flex flex-row items-center justify-between pb-2">
+              <CardTitle className="text-sm font-medium">Your Skills</CardTitle>
+              <Activity className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+             <CardContent className="flex flex-wrap gap-2">
+              {(userProfile?.skills || []).map((skill, i) => (
+                <Badge
+                  key={i}
+                  variant="default"
+                  style={{
+                    backgroundColor: 'hsl(var(--accent))',
+                    color: 'hsl(var(--accent-foreground))',
+                  }}
+                >
+                  {skill}
+                </Badge>
+              ))}
+              {userProfile?.skills.length === 0 && <p className="text-xs text-muted-foreground">Add skills in your profile to see them here.</p>}
+            </CardContent>
+          </Card>
         </div>
 
         <div className="grid gap-6 mt-6 md:grid-cols-2">
@@ -148,19 +199,54 @@ export default function DashboardPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Activity className="h-5 w-5" />
+                <Lightbulb className="h-5 w-5" />
                 Skill Growth
               </CardTitle>
               <CardDescription>
-                Skills you've added to your profile.
+                AI-powered recommendations for what to learn next.
               </CardDescription>
             </CardHeader>
-            <CardContent className="flex flex-wrap gap-2">
-              {skills.map((skill, i) => (
-                <Badge key={i} variant="default" style={{ backgroundColor: 'hsl(var(--accent))', color: 'hsl(var(--accent-foreground))' }}>
-                  {skill}
-                </Badge>
-              ))}
+            <CardContent>
+              {isSkillsLoading ? (
+                <div className="space-y-4">
+                  <Skeleton className="h-10 w-full" />
+                  <Skeleton className="h-10 w-full" />
+                  <Skeleton className="h-10 w-full" />
+                </div>
+              ) : (
+                <Accordion type="single" collapsible className="w-full">
+                  {skillSuggestions?.recommendedSkills.map((item) => (
+                    <AccordionItem key={item.skill} value={item.skill}>
+                      <AccordionTrigger className="font-semibold">
+                        {item.skill}
+                      </AccordionTrigger>
+                      <AccordionContent>
+                        <p className="text-sm text-muted-foreground mb-4">{item.reason}</p>
+                        <div className="space-y-3">
+                           {item.courses.map((course, index) => (
+                             <div key={index} className="flex flex-col sm:flex-row items-start gap-4 p-3 border rounded-lg bg-muted/50">
+                               <Youtube className="w-8 h-8 text-red-500 mt-1 shrink-0" />
+                               <div className="flex-1">
+                                 <Link href={course.youtubeUrl} target="_blank" rel="noopener noreferrer" className="font-medium hover:underline text-sm">
+                                     {course.title}
+                                 </Link>
+                                 <div className="flex items-center gap-4 text-xs text-muted-foreground mt-2">
+                                    <span className="flex items-center gap-1.5">
+                                     <Eye className="w-3 h-3" /> {course.views}
+                                   </span>
+                                   <span className="flex items-center gap-1.5">
+                                     <ThumbsUp className="w-3 h-3" /> {course.likes}
+                                   </span>
+                                 </div>
+                               </div>
+                             </div>
+                           ))}
+                         </div>
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              )}
             </CardContent>
           </Card>
         </div>
