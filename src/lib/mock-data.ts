@@ -39,7 +39,7 @@ export const mentors: Mentor[] = [
     bio: 'Aisha is a certified ethical hacker dedicated to making the digital world a safer place. She enjoys guiding students into the exciting world of cybersecurity.',
     avatarUrl: getImage('mentor3').imageUrl,
     imageHint: getImage('mentor3').imageHint,
-    rating: 4.9,
+    rating: 4.7,
   },
   {
     id: '4',
@@ -49,7 +49,7 @@ export const mentors: Mentor[] = [
     bio: 'Marcus believes in creating user-centered products that are both beautiful and functional. He helps aspiring designers build strong portfolios and design-thinking skills.',
     avatarUrl: getImage('mentor4').imageUrl,
     imageHint: getImage('mentor4').imageHint,
-    rating: 4.7,
+    rating: 4.6,
   },
   {
     id: '5',
@@ -79,7 +79,7 @@ export const mentors: Mentor[] = [
     bio: 'With a decade of experience in mobile, Ben is fluent in both native (Swift, Kotlin) and cross-platform (React Native) development. He loves helping people build their first app.',
     avatarUrl: getImage('mentor7').imageUrl,
     imageHint: getImage('mentor7').imageHint,
-    rating: 4.6,
+    rating: 4.5,
   },
   {
     id: '8',
