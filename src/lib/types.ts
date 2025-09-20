@@ -12,7 +12,7 @@ export type Mentor = {
 export type Course = {
   id: string;
   title: string;
-  platform: 'Coursera' | 'Udemy' | 'edX';
+  platform: string;
   url: string;
   imageUrl: string;
   imageHint: string;
