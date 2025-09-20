@@ -39,6 +39,10 @@ const CareerPathOutputSchema = z.object({
   futureGrowthOpportunities: z
     .string()
     .describe('Identified future growth opportunities for each career path.'),
+  roadmapImage: z.object({
+    url: z.string().describe('A data URI for a generated image that represents a roadmap for the career goal. The image should be abstract and visually appealing.'),
+    prompt: z.string().describe('The prompt used to generate the image.'),
+  }),
 });
 export type CareerPathOutput = z.infer<typeof CareerPathOutputSchema>;
 
@@ -48,23 +52,6 @@ export async function generateCareerPath(
   return generateCareerPathFlow(input);
 }
 
-const careerPathPrompt = ai.definePrompt({
-  name: 'careerPathPrompt',
-  input: {schema: CareerPathInputSchema},
-  output: {schema: CareerPathOutputSchema},
-  prompt: `You are an AI career counselor. Generate personalized career suggestions,
-    suggest relevant YouTube courses, and identify future growth
-    opportunities based on the student's career goals.
-
-    For each course, provide a link to a real YouTube video and include a realistic (but generated) view and like count.
-
-    For example, if the career goal is "AIML", suggest specific YouTube courses related to Artificial Intelligence and Machine Learning.
-
-    Career Goals: {{{careerGoals}}}
-
-    Provide the output in the structured format required.`,
-});
-
 const generateCareerPathFlow = ai.defineFlow(
   {
     name: 'generateCareerPathFlow',
@@ -72,7 +59,41 @@ const generateCareerPathFlow = ai.defineFlow(
     outputSchema: CareerPathOutputSchema,
   },
   async input => {
-    const {output} = await careerPathPrompt(input);
-    return output!;
+    const imagePrompt = `An abstract, conceptual, and visually stunning roadmap representing the journey to becoming an expert in "${input.careerGoals}". Use a digital art style with vibrant colors, interconnected nodes, and flowing lines to show progression. The background should be dark to make the colors pop.`;
+
+    const [llmResponse, imageResponse] = await Promise.all([
+      ai.generate({
+        prompt: `You are an AI career counselor. Generate personalized career suggestions,
+        suggest relevant YouTube courses, and identify future growth
+        opportunities based on the student's career goals.
+
+        For each course, provide a link to a real YouTube video and include a realistic (but generated) view and like count.
+
+        For example, if the career goal is "AIML", suggest specific YouTube courses related to Artificial Intelligence and Machine Learning.
+
+        Career Goals: ${input.careerGoals}
+
+        Provide the output in a structured JSON format.`,
+        output: {
+          schema: CareerPathOutputSchema.pick({
+            careerSuggestions: true,
+            courses: true,
+            futureGrowthOpportunities: true,
+          }),
+        },
+      }),
+      ai.generate({
+        model: 'googleai/imagen-4.0-fast-generate-001',
+        prompt: imagePrompt,
+      }),
+    ]);
+
+    return {
+      ...llmResponse.output!,
+      roadmapImage: {
+        url: imageResponse.media[0].url,
+        prompt: imagePrompt,
+      },
+    };
   }
 );

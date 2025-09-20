@@ -17,8 +17,10 @@ import {
   Youtube,
   ThumbsUp,
   Eye,
+  Image as ImageIcon,
 } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 type CareerResultsProps = {
   result: CareerPathOutput;
@@ -54,8 +56,29 @@ export function CareerResults({ result, onReset }: CareerResultsProps) {
           </CardDescription>
         </CardHeader>
       </Card>
-
+      
       <div className="grid gap-8">
+        <Card>
+           <CardHeader>
+            <div className="flex items-center gap-3">
+              <ImageIcon className="w-6 h-6 text-primary" />
+              <CardTitle>Your Visual Roadmap</CardTitle>
+            </div>
+            <CardDescription>An AI-generated image representing your career journey.</CardDescription>
+          </CardHeader>
+          <CardContent>
+             <div className="relative aspect-video w-full overflow-hidden rounded-lg border">
+                <Image
+                  src={result.roadmapImage.url}
+                  alt="AI-generated career roadmap"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 800px"
+                />
+              </div>
+          </CardContent>
+        </Card>
+
         <Card>
           <CardHeader>
             <div className="flex items-center gap-3">
