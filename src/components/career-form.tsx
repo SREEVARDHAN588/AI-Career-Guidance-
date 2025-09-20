@@ -24,7 +24,7 @@ import {
 } from '@/components/ui/card';
 import { generateCareerPathAction } from '@/lib/actions';
 import { type CareerPathOutput } from '@/ai/flows/ai-career-path-generator';
-import { Loader2 } from 'lucide-react';
+import { Loader2, GitMerge } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 const formSchema = z.object({
@@ -96,19 +96,29 @@ export function CareerForm({
                 </FormItem>
               )}
             />
-            <Button
-              type="submit"
-              disabled={isLoading}
-              className="w-full"
-              size="lg"
-            >
-              {isLoading ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              ) : null}
-              {isLoading
-                ? 'Generating Your Path...'
-                : 'Get Started'}
-            </Button>
+            <div className="flex flex-col gap-4">
+              <Button
+                type="submit"
+                disabled={isLoading}
+                className="w-full"
+                size="lg"
+              >
+                {isLoading ? (
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                ) : null}
+                {isLoading ? 'Generating Your Path...' : 'Get Started'}
+              </Button>
+              <Button
+                type="submit"
+                variant="secondary"
+                disabled={isLoading}
+                className="w-full"
+                size="lg"
+              >
+                <GitMerge className="mr-2 h-4 w-4" />
+                Roadmap
+              </Button>
+            </div>
           </form>
         </Form>
       </CardContent>
