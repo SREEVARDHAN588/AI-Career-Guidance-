@@ -20,9 +20,7 @@ import {
   TrendingUp,
   Activity,
   Lightbulb,
-  Youtube,
-  Eye,
-  ThumbsUp,
+  Link as LinkIcon,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { useEffect, useState } from 'react';
@@ -225,17 +223,14 @@ export default function DashboardPage() {
                         <div className="space-y-3">
                            {item.courses.map((course, index) => (
                              <div key={index} className="flex flex-col sm:flex-row items-start gap-4 p-3 border rounded-lg bg-muted/50">
-                               <Youtube className="w-8 h-8 text-red-500 mt-1 shrink-0" />
+                               <LinkIcon className="w-8 h-8 text-primary mt-1 shrink-0" />
                                <div className="flex-1">
-                                 <Link href={course.youtubeUrl} target="_blank" rel="noopener noreferrer" className="font-medium hover:underline text-sm">
+                                 <Link href={course.url} target="_blank" rel="noopener noreferrer" className="font-medium hover:underline text-sm">
                                      {course.title}
                                  </Link>
                                  <div className="flex items-center gap-4 text-xs text-muted-foreground mt-2">
                                     <span className="flex items-center gap-1.5">
-                                     <Eye className="w-3 h-3" /> {course.views}
-                                   </span>
-                                   <span className="flex items-center gap-1.5">
-                                     <ThumbsUp className="w-3 h-3" /> {course.likes}
+                                     {course.platform}
                                    </span>
                                  </div>
                                </div>

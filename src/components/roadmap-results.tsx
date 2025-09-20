@@ -11,9 +11,7 @@ import {
 } from './ui/card';
 import {
   ArrowLeft,
-  Youtube,
-  ThumbsUp,
-  Eye,
+  Link as LinkIcon,
   GitMerge,
 } from 'lucide-react';
 import Link from 'next/link';
@@ -37,7 +35,7 @@ export function RoadmapResults({ result, onReset }: RoadmapResultsProps) {
             Your Personalized Video Roadmap
           </CardTitle>
           <CardDescription>
-            Based on your career goal, here are some helpful roadmap videos from YouTube.
+            Based on your career goal, here are some helpful roadmap videos.
           </CardDescription>
         </CardHeader>
       </Card>
@@ -54,17 +52,14 @@ export function RoadmapResults({ result, onReset }: RoadmapResultsProps) {
             <div className="space-y-4">
               {result.roadmapVideos.map((video, index) => (
                 <div key={index} className="flex flex-col sm:flex-row items-start gap-4 p-4 border rounded-lg">
-                  <Youtube className="w-10 h-10 text-red-500 mt-1 shrink-0" />
+                  <LinkIcon className="w-10 h-10 text-primary mt-1 shrink-0" />
                   <div className="flex-1">
-                    <Link href={video.youtubeUrl} target="_blank" rel="noopener noreferrer" className="font-semibold hover:underline">
+                    <Link href={video.url} target="_blank" rel="noopener noreferrer" className="font-semibold hover:underline">
                         {video.title}
                     </Link>
                     <div className="flex items-center gap-4 text-sm text-muted-foreground mt-2">
                        <span className="flex items-center gap-1.5">
-                        <Eye className="w-4 h-4" /> {video.views}
-                      </span>
-                      <span className="flex items-center gap-1.5">
-                        <ThumbsUp className="w-4 h-4" /> {video.likes}
+                        {video.platform}
                       </span>
                     </div>
                   </div>
