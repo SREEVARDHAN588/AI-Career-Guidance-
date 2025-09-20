@@ -3,3 +3,4 @@ config();
 
 import '@/ai/flows/ai-career-path-generator.ts';
 import '@/ai/flows/ai-roadmap-generator.ts';
+import '@/ai/flows/ai-progress-analyzer.ts';

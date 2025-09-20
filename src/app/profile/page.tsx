@@ -13,13 +13,15 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { User, Edit, Save } from 'lucide-react';
+import { User, Edit, Save, X, Plus } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
 
 type ProfileData = {
   firstName: string;
   lastName: string;
   email: string;
   careerGoals: string;
+  skills: string[];
 };
 
 export default function ProfilePage() {
@@ -30,8 +32,10 @@ export default function ProfilePage() {
     lastName: 'Robinson',
     email: 'm@example.com',
     careerGoals: 'To become a Data Scientist specializing in Natural Language Processing.',
+    skills: ['Python', 'Data Analysis', 'Machine Learning', 'SQL', 'Problem Solving'],
   });
   const [formData, setFormData] = useState<ProfileData>(profileData);
+  const [newSkill, setNewSkill] = useState('');
 
   const handleUpdateProfile = (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,11 +53,20 @@ export default function ProfilePage() {
     const { id, value } = e.target;
     setFormData((prev) => ({ ...prev, [id]: value }));
   };
-  
-  // A simple mapping to render profile fields.
-  const profileFields = [
-    { id: 'careerGoals', label: 'Career Goals', value: profileData.careerGoals, type: 'textarea' },
-  ];
+
+  const handleAddSkill = () => {
+    if (newSkill && !formData.skills.includes(newSkill)) {
+      setFormData((prev) => ({ ...prev, skills: [...prev.skills, newSkill] }));
+      setNewSkill('');
+    }
+  };
+
+  const handleRemoveSkill = (skillToRemove: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      skills: prev.skills.filter((skill) => skill !== skillToRemove),
+    }));
+  };
 
   return (
     <div className="flex-1 w-full bg-muted/40">
@@ -118,6 +131,36 @@ export default function ProfilePage() {
                   />
                 </div>
 
+                <div className="grid gap-2">
+                  <Label htmlFor="skills">Skills</Label>
+                  <div className="flex gap-2">
+                    <Input
+                      id="newSkill"
+                      value={newSkill}
+                      onChange={(e) => setNewSkill(e.target.value)}
+                      placeholder="e.g., Python"
+                      onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); handleAddSkill(); } }}
+                    />
+                    <Button type="button" onClick={handleAddSkill}>
+                      <Plus className="mr-2" /> Add
+                    </Button>
+                  </div>
+                  <div className="flex flex-wrap gap-2 mt-2">
+                    {formData.skills.map((skill) => (
+                      <Badge key={skill} variant="secondary" className="flex items-center gap-1">
+                        {skill}
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveSkill(skill)}
+                          className="rounded-full hover:bg-muted-foreground/20"
+                        >
+                          <X className="h-3 w-3" />
+                        </button>
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+
                 <div className="flex gap-2">
                    <Button type="submit" className="w-full" size="lg">
                     <Save className="mr-2" />
@@ -145,12 +188,20 @@ export default function ProfilePage() {
                     <p className="text-muted-foreground">{profileData.email}</p>
                  </div>
                  <hr className="my-6" />
-                 {profileFields.map(field => (
-                   <div key={field.id}>
-                     <Label>{field.label}</Label>
-                     <p className="text-muted-foreground whitespace-pre-wrap">{field.value}</p>
-                   </div>
-                 ))}
+                 <div>
+                   <Label>Career Goals</Label>
+                   <p className="text-muted-foreground whitespace-pre-wrap">{profileData.careerGoals}</p>
+                 </div>
+                 <div>
+                   <Label>Skills</Label>
+                   <div className="flex flex-wrap gap-2 mt-2">
+                    {profileData.skills.map((skill) => (
+                      <Badge key={skill} variant="default" style={{ backgroundColor: 'hsl(var(--accent))', color: 'hsl(var(--accent-foreground))' }}>
+                        {skill}
+                      </Badge>
+                    ))}
+                  </div>
+                 </div>
               </div>
             )}
           </CardContent>

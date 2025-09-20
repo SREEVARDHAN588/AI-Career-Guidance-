@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Card,
   CardContent,
@@ -15,8 +17,19 @@ import {
   Activity,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { useEffect, useState } from 'react';
+import { analyzeProgressAction } from '@/lib/actions';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function DashboardPage() {
+  const [progress, setProgress] = useState(0);
+  const [progressFeedback, setProgressFeedback] = useState("Analyzing your profile...");
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Mock data that would typically come from a user's profile
+  const careerGoal = "To become a Data Scientist specializing in Natural Language Processing.";
+  const skills = ['Python', 'Data Analysis', 'Machine Learning', 'SQL', 'Problem Solving'];
+  
   const completedCourses = [
     'Introduction to Python',
     'Data Science Fundamentals',
@@ -25,13 +38,24 @@ export default function DashboardPage() {
   const upcomingSessions = [
     { mentor: 'Dr. Evelyn Reed', topic: 'AI Ethics', date: '2024-08-15' },
   ];
-  const skills = [
-    'Python',
-    'Data Analysis',
-    'Machine Learning',
-    'SQL',
-    'Problem Solving',
-  ];
+
+  useEffect(() => {
+    async function getProgress() {
+      setIsLoading(true);
+      const result = await analyzeProgressAction({ careerGoal, skills });
+      if (result.success && result.data) {
+        setProgress(result.data.progressPercentage);
+        setProgressFeedback(result.data.feedback);
+      } else {
+        // Handle error case, maybe show a default state
+        setProgress(0);
+        setProgressFeedback("Could not analyze progress.");
+      }
+      setIsLoading(false);
+    }
+    getProgress();
+  }, [careerGoal]);
+
 
   return (
     <div className="flex-1 w-full bg-muted/40">
@@ -54,11 +78,21 @@ export default function DashboardPage() {
               <TrendingUp className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">75%</div>
-              <p className="text-xs text-muted-foreground">
-                Towards becoming a Data Scientist
-              </p>
-              <Progress value={75} className="w-full mt-2" />
+              {isLoading ? (
+                <>
+                  <Skeleton className="h-8 w-1/4 mb-1" />
+                  <Skeleton className="h-4 w-3/4" />
+                  <Skeleton className="h-4 w-full mt-2" />
+                </>
+              ) : (
+                <>
+                  <div className="text-2xl font-bold">{progress}%</div>
+                  <p className="text-xs text-muted-foreground">
+                    {progressFeedback}
+                  </p>
+                  <Progress value={progress} className="w-full mt-2" />
+                </>
+              )}
             </CardContent>
           </Card>
 

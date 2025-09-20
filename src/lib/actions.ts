@@ -10,6 +10,11 @@ import {
   type RoadmapInput,
   type RoadmapOutput,
 } from '@/ai/flows/ai-roadmap-generator';
+import {
+  analyzeProgress,
+  type ProgressAnalyzerInput,
+  type ProgressAnalyzerOutput,
+} from '@/ai/flows/ai-progress-analyzer';
 
 type ActionResult<T> = {
   success: boolean;
@@ -43,6 +48,21 @@ export async function generateRoadmapAction(
     return {
       success: false,
       error: 'An unexpected error occurred while generating your roadmap. Please try again later.',
+    };
+  }
+}
+
+export async function analyzeProgressAction(
+  input: ProgressAnalyzerInput
+): Promise<ActionResult<ProgressAnalyzerOutput>> {
+  try {
+    const output = await analyzeProgress(input);
+    return { success: true, data: output };
+  } catch (error) {
+    console.error('Error analyzing progress:', error);
+    return {
+      success: false,
+      error: 'An unexpected error occurred while analyzing your progress. Please try again later.',
     };
   }
 }
