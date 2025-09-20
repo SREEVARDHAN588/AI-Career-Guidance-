@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, Compass } from 'lucide-react';
+import { Menu, Compass, LogOut } from 'lucide-react';
 
 const navLinks = [
   { href: '/home', label: 'Home' },
@@ -76,13 +76,26 @@ export function Header() {
               side="left"
               className="bg-primary text-primary-foreground"
             >
-              <Link
-                href={isAuthenticated ? '/home' : '/sign-in'}
-                className="mb-6 flex items-center space-x-2"
-              >
-                <Compass className="h-6 w-6" />
-                <span className="font-bold">CareerCompass AI</span>
-              </Link>
+              <div className="flex justify-between items-center mb-6">
+                <Link
+                  href={isAuthenticated ? '/home' : '/sign-in'}
+                  className="flex items-center space-x-2"
+                >
+                  <Compass className="h-6 w-6" />
+                  <span className="font-bold">CareerCompass AI</span>
+                </Link>
+                {isAuthenticated && (
+                   <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={handleLogout}
+                      className="hover:bg-primary/50"
+                    >
+                      <LogOut className="h-5 w-5" />
+                      <span className="sr-only">Logout</span>
+                    </Button>
+                )}
+              </div>
               <div className="flex flex-col space-y-3">
                 {isAuthenticated ? (
                   <>
@@ -95,13 +108,6 @@ export function Header() {
                         {label}
                       </Link>
                     ))}
-                    <Button
-                      variant="secondary"
-                      onClick={handleLogout}
-                      className="mt-4"
-                    >
-                      Logout
-                    </Button>
                   </>
                 ) : (
                   <>
