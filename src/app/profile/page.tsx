@@ -19,9 +19,6 @@ type ProfileData = {
   firstName: string;
   lastName: string;
   email: string;
-  skills: string;
-  interests: string;
-  academicBackground: string;
   careerGoals: string;
 };
 
@@ -32,9 +29,6 @@ export default function ProfilePage() {
     firstName: 'Max',
     lastName: 'Robinson',
     email: 'm@example.com',
-    skills: 'Python, Data Analysis, Machine Learning, SQL, Problem Solving',
-    interests: 'AI, Cloud Computing, UX',
-    academicBackground: 'B.S. in Computer Science from Tech University',
     careerGoals: 'To become a Data Scientist specializing in Natural Language Processing.',
   });
   const [formData, setFormData] = useState<ProfileData>(profileData);
@@ -58,9 +52,6 @@ export default function ProfilePage() {
   
   // A simple mapping to render profile fields.
   const profileFields = [
-    { id: 'skills', label: 'Your Skills', value: profileData.skills },
-    { id: 'interests', label: 'Your Interests', value: profileData.interests },
-    { id: 'academicBackground', label: 'Academic Background', value: profileData.academicBackground, type: 'textarea' },
     { id: 'careerGoals', label: 'Career Goals', value: profileData.careerGoals, type: 'textarea' },
   ];
 
@@ -118,39 +109,6 @@ export default function ProfilePage() {
                 
                 <hr className="my-6" />
                 
-                <div className="grid gap-2">
-                  <Label htmlFor="skills">Your Skills</Label>
-                  <Input
-                    id="skills"
-                    value={formData.skills}
-                    onChange={handleInputChange}
-                  />
-                  <p className="text-sm text-muted-foreground">
-                    Comma-separated list of your skills.
-                  </p>
-                </div>
-                
-                <div className="grid gap-2">
-                  <Label htmlFor="interests">Your Interests</Label>
-                  <Input
-                    id="interests"
-                    value={formData.interests}
-                    onChange={handleInputChange}
-                  />
-                   <p className="text-sm text-muted-foreground">
-                    What are you passionate about?
-                  </p>
-                </div>
-
-                <div className="grid gap-2">
-                  <Label htmlFor="academicBackground">Academic Background</Label>
-                  <Textarea
-                    id="academicBackground"
-                    value={formData.academicBackground}
-                    onChange={handleInputChange}
-                  />
-                </div>
-
                 <div className="grid gap-2">
                   <Label htmlFor="careerGoals">Career Goals</Label>
                   <Textarea

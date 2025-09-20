@@ -3,7 +3,7 @@
 /**
  * @fileOverview AI Career Path Generator flow.
  *
- * This file defines a Genkit flow that takes a student's skills, interests,
+ * This file defines a Genkit flow that takes a student's
  * and academic background as input and generates personalized career suggestions,
  * learning paths, and identifies future growth opportunities.
  *
@@ -16,15 +16,6 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const CareerPathInputSchema = z.object({
-  skills: z
-    .string()
-    .describe('A comma-separated list of the student\'s skills.'),
-  interests: z
-    .string()
-    .describe('A comma-separated list of the student\'s interests.'),
-  academicBackground: z
-    .string()
-    .describe('Description of the student\'s academic background.'),
   careerGoals: z
     .string()
     .describe('Description of the student\'s career goals.'),
@@ -56,11 +47,8 @@ const careerPathPrompt = ai.definePrompt({
   output: {schema: CareerPathOutputSchema},
   prompt: `You are an AI career counselor. Generate personalized career suggestions,
     learning paths, and identify future growth opportunities based on the
-    student's skills, interests, academic background and career goals.
+    student's career goals.
 
-    Skills: {{{skills}}}
-    Interests: {{{interests}}}
-    Academic Background: {{{academicBackground}}}
     Career Goals: {{{careerGoals}}}
 
     Provide the output in a structured format.`,

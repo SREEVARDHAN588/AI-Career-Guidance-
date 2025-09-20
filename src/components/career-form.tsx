@@ -28,11 +28,6 @@ import { Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 const formSchema = z.object({
-  skills: z.string().min(1, 'Please enter at least one skill.'),
-  interests: z.string().min(1, 'Please enter at least one interest.'),
-  academicBackground: z
-    .string()
-    .min(10, 'Please describe your academic background.'),
   careerGoals: z.string().min(10, 'Please describe your career goals.'),
 });
 
@@ -51,9 +46,6 @@ export function CareerForm({
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      skills: '',
-      interests: '',
-      academicBackground: '',
       careerGoals: '',
     },
   });
@@ -87,63 +79,6 @@ export function CareerForm({
       <CardContent>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-            <div className="grid md:grid-cols-2 gap-8">
-              <FormField
-                control={form.control}
-                name="skills"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Your Skills</FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="e.g., Python, Graphic Design, Public Speaking"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormDescription>
-                      Comma-separated list of your skills.
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="interests"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Your Interests</FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="e.g., Artificial Intelligence, Video Games, Sustainability"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormDescription>
-                      What are you passionate about?
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
-            <FormField
-              control={form.control}
-              name="academicBackground"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Academic Background</FormLabel>
-                  <FormControl>
-                    <Textarea
-                      placeholder="e.g., B.S. in Computer Science, focusing on machine learning..."
-                      className="resize-none"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
             <FormField
               control={form.control}
               name="careerGoals"
