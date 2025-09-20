@@ -15,7 +15,7 @@ import { Badge } from '@/components/ui/badge';
 import { mentors as allMentors } from '@/lib/mock-data';
 import type { Mentor } from '@/lib/types';
 import { getUserProfile } from '@/lib/user-profile';
-import { Search, Calendar, Star, Check } from 'lucide-react';
+import { Search, Calendar, Star, X } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 
@@ -95,6 +95,15 @@ export default function MentorsPage() {
     toast({
       title: 'Session Booked!',
       description: "You'll receive an email confirmation shortly.",
+    });
+  };
+
+  const handleUnbookSession = (mentorId: string) => {
+    setBookedSessions((prev) => prev.filter((id) => id !== mentorId));
+    toast({
+      title: 'Session Canceled',
+      description: 'Your session has been successfully canceled.',
+      variant: 'destructive'
     });
   };
 
@@ -186,23 +195,24 @@ export default function MentorsPage() {
                     {mentor.bio}
                   </p>
                   <div className="flex gap-2 justify-center md:justify-start">
-                    <Button
-                      size="sm"
-                      onClick={() => handleBookSession(mentor.id)}
-                      disabled={bookedSessions.includes(mentor.id)}
-                    >
-                      {bookedSessions.includes(mentor.id) ? (
-                        <>
-                         <Check className="mr-2 h-4 w-4" />
-                         Booked
-                        </>
-                      ) : (
-                        <>
-                          <Calendar className="mr-2 h-4 w-4" />
-                          Book Session
-                        </>
-                      )}
-                    </Button>
+                    {bookedSessions.includes(mentor.id) ? (
+                      <Button
+                        size="sm"
+                        variant="destructive"
+                        onClick={() => handleUnbookSession(mentor.id)}
+                      >
+                        <X className="mr-2 h-4 w-4" />
+                        Unbook
+                      </Button>
+                    ) : (
+                      <Button
+                        size="sm"
+                        onClick={() => handleBookSession(mentor.id)}
+                      >
+                        <Calendar className="mr-2 h-4 w-4" />
+                        Book Session
+                      </Button>
+                    )}
                   </div>
                 </div>
               </Card>
