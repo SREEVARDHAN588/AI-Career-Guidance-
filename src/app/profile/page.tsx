@@ -1,3 +1,5 @@
+'use client';
+
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -9,9 +11,21 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
 import { User } from 'lucide-react';
 
 export default function ProfilePage() {
+  const { toast } = useToast();
+
+  const handleUpdateProfile = (e: React.FormEvent) => {
+    e.preventDefault();
+    // In a real app, you would send the updated data to your backend.
+    toast({
+      title: 'Profile Updated',
+      description: 'Your information has been successfully saved.',
+    });
+  };
+
   return (
     <div className="flex-1 w-full bg-muted/40">
       <main className="container mx-auto px-4 py-8 md:py-12">
@@ -33,7 +47,7 @@ export default function ProfilePage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <form className="space-y-8">
+            <form onSubmit={handleUpdateProfile} className="space-y-8">
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="grid gap-2">
                   <Label htmlFor="first-name">First Name</Label>
