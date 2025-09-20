@@ -7,13 +7,14 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, Compass } from 'lucide-react';
 
 const navLinks = [
+  { href: '/home', label: 'Home' },
   { href: '/dashboard', label: 'Dashboard' },
   { href: '/profile', label: 'Profile' },
   { href: '/mentors', label: 'Find a Mentor' },
   { href: '/q-and-a', label: 'Q&A' },
 ];
 
-const authenticatedRoutes = ['/dashboard', '/profile', '/mentors', '/q-and-a'];
+const authenticatedRoutes = ['/home', '/dashboard', '/profile', '/mentors', '/q-and-a'];
 
 export function Header() {
   const pathname = usePathname();
