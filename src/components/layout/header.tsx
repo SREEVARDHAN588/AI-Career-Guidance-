@@ -129,8 +129,20 @@ export function Header() {
             </SheetContent>
           </Sheet>
         </div>
+        
+        {/* This div is for the brand on mobile, and spacer on desktop */}
+        <div className="flex-1 md:hidden">
+           <Link
+            href={isAuthenticated ? '/home' : '/sign-in'}
+            className="flex items-center space-x-2 justify-center"
+          >
+            <Compass className="h-6 w-6" />
+            <span className="font-bold">CareerCompass AI</span>
+          </Link>
+        </div>
 
-        <div className="flex flex-1 items-center justify-end space-x-2">
+
+        <div className="flex items-center justify-end space-x-2 md:flex-1">
           {isAuthenticated ? (
             <Button
               onClick={handleLogout}
