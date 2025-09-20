@@ -20,6 +20,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 export default function MentorsPage() {
   const [mentors, setMentors] = useState<Mentor[]>([]);
+  const [recommendedMentors, setRecommendedMentors] = useState<Mentor[]>([]);
+  const [searchQuery, setSearchQuery] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [header, setHeader] = useState({
     title: 'Find Your Mentor',
@@ -34,14 +36,15 @@ export default function MentorsPage() {
     const lowerCaseGoals = careerGoals.toLowerCase();
 
     // Filter mentors whose specialties are included in the career goals string.
-    const recommendedMentors = allMentors.filter((mentor) =>
+    const initialRecommendedMentors = allMentors.filter((mentor) =>
       mentor.specialties.some((spec) =>
         lowerCaseGoals.includes(spec.toLowerCase())
       )
     );
 
-    if (recommendedMentors.length > 0) {
-      setMentors(recommendedMentors);
+    if (initialRecommendedMentors.length > 0) {
+      setMentors(initialRecommendedMentors);
+      setRecommendedMentors(initialRecommendedMentors);
       setHeader({
         title: 'Mentors Recommended For You',
         description: `Based on your goal to become a "${careerGoals}", we think you'll find these mentors helpful.`,
@@ -49,9 +52,23 @@ export default function MentorsPage() {
     } else {
       // If no specific mentors match, show all of them.
       setMentors(allMentors);
+      setRecommendedMentors(allMentors);
     }
     setIsLoading(false);
   }, []);
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const lowerCaseQuery = searchQuery.toLowerCase();
+    const filteredMentors = recommendedMentors.filter(
+      (mentor) =>
+        mentor.name.toLowerCase().includes(lowerCaseQuery) ||
+        mentor.specialties.some((spec) =>
+          spec.toLowerCase().includes(lowerCaseQuery)
+        )
+    );
+    setMentors(filteredMentors);
+  };
 
   return (
     <div className="flex-1 w-full bg-muted/40">
@@ -66,13 +83,21 @@ export default function MentorsPage() {
         </header>
 
         <div className="max-w-xl mx-auto mb-12">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-            <Input
-              placeholder="Search by name or specialty (e.g., AI, Cloud, UX)"
-              className="pl-10"
-            />
-          </div>
+          <form onSubmit={handleSearch} className="flex gap-2">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+              <Input
+                placeholder="Search by name or specialty (e.g., AI, Cloud, UX)"
+                className="pl-10"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </div>
+            <Button type="submit">
+              <Search className="mr-2 h-4 w-4" />
+              Search
+            </Button>
+          </form>
         </div>
 
         {isLoading ? (
