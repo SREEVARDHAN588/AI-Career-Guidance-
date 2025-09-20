@@ -5,6 +5,7 @@ import { Menu, Compass } from 'lucide-react';
 
 const navLinks = [
   { href: '/dashboard', label: 'Dashboard' },
+  { href: '/profile', label: 'Profile' },
   { href: '/mentors', label: 'Find a Mentor' },
   { href: '/q-and-a', label: 'Q&A' },
 ];
