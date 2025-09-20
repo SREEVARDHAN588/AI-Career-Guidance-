@@ -18,7 +18,7 @@ import {z} from 'genkit';
 const CourseSchema = z.object({
   title: z.string().describe('The title of the course video.'),
   url: z.string().url().describe('The URL of the video.'),
-  platform: z.string().describe('The platform hosting the video (e.g., YouTube, Coursera, Udemy).'),
+  platform: z.string().describe('The platform hosting the video (e.g., YouTube, Coursera, Udemy, Geeks for Geeks).'),
 });
 
 const RecommendedSkillSchema = z.object({
@@ -65,7 +65,7 @@ User's Current Skills: ${input.currentSkills.join(', ')}
 
 1.  **Analyze**: Compare the user's current skills to what is required for their career goal.
 2.  **Recommend Skills**: Identify 3-5 of the most important skills the user is missing. For each skill, provide a brief reason why it's crucial.
-3.  **Suggest Courses**: For each recommended skill, find 3-5 real, high-quality video courses from any platform (e.g., YouTube, Coursera, Udemy) to learn it. Provide the video title, a valid URL, and the platform name. IMPORTANT: The url MUST be a real, working, publicly accessible video URL. Do not invent videos. If you cannot find any real videos, you MUST return an empty array for the 'courses' field.`,
+3.  **Suggest Courses**: For each recommended skill, find 3-5 real, high-quality video courses from any platform (e.g., YouTube, Coursera, Udemy, Geeks for Geeks) to learn it. Provide the video title, a valid URL, and the platform name. IMPORTANT: The url MUST be a real, working, publicly accessible video URL. Do not invent videos. If you cannot find any real videos, you MUST return an empty array for the 'courses' field.`,
       output: {
         schema: SkillSuggesterOutputSchema,
       },

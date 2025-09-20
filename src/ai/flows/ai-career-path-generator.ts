@@ -18,7 +18,7 @@ import {z} from 'genkit';
 const CourseSchema = z.object({
   title: z.string().describe('The title of the course video.'),
   url: z.string().url().describe('The URL of the video.'),
-  platform: z.string().describe('The platform hosting the video (e.g., YouTube, Coursera, Udemy).'),
+  platform: z.string().describe('The platform hosting the video (e.g., YouTube, Coursera, Udemy, Geeks for Geeks).'),
 });
 
 const CareerPathInputSchema = z.object({
@@ -60,7 +60,7 @@ const generateCareerPathFlow = ai.defineFlow(
 User's Career Goals: "${input.careerGoals}"
 
 1.  **Career Suggestions**: Provide a list of 3-5 specific and relevant career roles.
-2.  **Courses**: Suggest 3-5 real, high-quality video courses from any platform (e.g., YouTube, Coursera, Udemy) that would be beneficial. For each course, provide the video title, a valid URL, and the platform name. IMPORTANT: The url MUST be a real, working, publicly accessible video URL. Do not invent videos. If you cannot find any real videos, you MUST return an empty array for the 'courses' field.
+2.  **Courses**: Suggest 3-5 real, high-quality video courses from any platform (e.g., YouTube, Coursera, Udemy, Geeks for Geeks) that would be beneficial. For each course, provide the video title, a valid URL, and the platform name. IMPORTANT: The url MUST be a real, working, publicly accessible video URL. Do not invent videos. If you cannot find any real videos, you MUST return an empty array for the 'courses' field.
 3.  **Future Growth Opportunities**: List 3-5 key areas for future growth and skill development in this field.`,
       output: {
         schema: CareerPathOutputSchema,
