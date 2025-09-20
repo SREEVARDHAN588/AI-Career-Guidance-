@@ -15,8 +15,9 @@ import { Badge } from '@/components/ui/badge';
 import { mentors as allMentors } from '@/lib/mock-data';
 import type { Mentor } from '@/lib/types';
 import { getUserProfile } from '@/lib/user-profile';
-import { Search, Calendar, Star } from 'lucide-react';
+import { Search, Calendar, Star, Check } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useToast } from '@/hooks/use-toast';
 
 const StarRating = ({ rating }: { rating: number }) => {
   const fullStars = Math.floor(rating);
@@ -39,10 +40,11 @@ const StarRating = ({ rating }: { rating: number }) => {
 
 
 export default function MentorsPage() {
+  const { toast } = useToast();
   const [mentors, setMentors] = useState<Mentor[]>([]);
-  const [recommendedMentors, setRecommendedMentors] = useState<Mentor[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [isLoading, setIsLoading] = useState(true);
+  const [bookedSessions, setBookedSessions] = useState<string[]>([]);
   const [header, setHeader] = useState({
     title: 'Find Your Mentor',
     description:
@@ -64,7 +66,6 @@ export default function MentorsPage() {
 
     if (initialRecommendedMentors.length > 0) {
       setMentors(initialRecommendedMentors);
-      setRecommendedMentors(initialRecommendedMentors);
       setHeader({
         title: 'Mentors Recommended For You',
         description: `Based on your goal to become a "${careerGoals}", we think you'll find these mentors helpful.`,
@@ -72,7 +73,6 @@ export default function MentorsPage() {
     } else {
       // If no specific mentors match, show all of them.
       setMentors(allMentors);
-      setRecommendedMentors(allMentors);
     }
     setIsLoading(false);
   }, []);
@@ -88,6 +88,14 @@ export default function MentorsPage() {
         )
     );
     setMentors(filteredMentors);
+  };
+  
+  const handleBookSession = (mentorId: string) => {
+    setBookedSessions((prev) => [...prev, mentorId]);
+    toast({
+      title: 'Session Booked!',
+      description: "You'll receive an email confirmation shortly.",
+    });
   };
 
   return (
@@ -178,9 +186,22 @@ export default function MentorsPage() {
                     {mentor.bio}
                   </p>
                   <div className="flex gap-2 justify-center md:justify-start">
-                    <Button size="sm">
-                      <Calendar className="mr-2 h-4 w-4" />
-                      Book Session
+                    <Button
+                      size="sm"
+                      onClick={() => handleBookSession(mentor.id)}
+                      disabled={bookedSessions.includes(mentor.id)}
+                    >
+                      {bookedSessions.includes(mentor.id) ? (
+                        <>
+                         <Check className="mr-2 h-4 w-4" />
+                         Booked
+                        </>
+                      ) : (
+                        <>
+                          <Calendar className="mr-2 h-4 w-4" />
+                          Book Session
+                        </>
+                      )}
                     </Button>
                   </div>
                 </div>
