@@ -76,7 +76,7 @@ export function CareerResults({ result, onReset }: CareerResultsProps) {
           <CardHeader>
             <div className="flex items-center gap-3">
               <GraduationCap className="w-6 h-6 text-primary" />
-              <CardTitle>Recommended Courses</CardTitle>
+              <CardTitle>Recommended Courses for Free</CardTitle>
             </div>
           </CardHeader>
           <CardContent>
