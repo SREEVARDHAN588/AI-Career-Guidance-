@@ -7,20 +7,19 @@ export default function Home() {
     <div className="flex-1 w-full">
       <main className="container mx-auto px-4 py-12 md:py-20">
         <section className="text-center mb-16">
-          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 font-headline bg-gradient-to-r from-primary via-accent to-primary text-transparent bg-clip-text">
-            Find Your Future with CareerCompass AI
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 font-headline text-primary">
+            Shape Your Career With Confidence
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-            Your personal AI career counselor. Discover personalized career
-            paths, learning resources, and mentorship opportunities to achieve
-            your professional dreams.
+            Discover your strengths, connect with expert mentors, and unlock a
+            personalized path to success.
           </p>
         </section>
 
         <CareerFormWrapper />
 
         <section className="mt-24 text-center">
-          <h2 className="text-3xl font-bold mb-12">How It Works</h2>
+          <h2 className="text-3xl font-bold mb-12">Platform Features</h2>
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
             <Card className="text-center">
               <CardHeader className="items-center">

@@ -172,7 +172,7 @@ export function CareerForm({
               ) : null}
               {isLoading
                 ? 'Generating Your Path...'
-                : 'Discover My Career Path'}
+                : 'Get Started'}
             </Button>
           </form>
         </Form>

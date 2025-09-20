@@ -17,7 +17,7 @@ export default function SignUpPage() {
       <div className="text-center mb-6">
         <Link href="/" className="inline-flex items-center space-x-2">
           <Compass className="h-8 w-8 text-primary" />
-          <span className="text-2xl font-bold">CareerCompass AI</span>
+          <span className="text-2xl font-bold text-primary">CareerCompass AI</span>
         </Link>
       </div>
       <Card>
