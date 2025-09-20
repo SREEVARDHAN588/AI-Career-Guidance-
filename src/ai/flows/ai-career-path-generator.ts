@@ -31,18 +31,14 @@ export type CareerPathInput = z.infer<typeof CareerPathInputSchema>;
 
 const CareerPathOutputSchema = z.object({
   careerSuggestions: z
-    .string()
-    .describe('A list of personalized career suggestions.'),
+    .array(z.string())
+    .describe('A list of 3-5 personalized career suggestions.'),
   courses: z
     .array(CourseSchema)
-    .describe('A list of suggested YouTube courses with titles, URLs, and estimated view/like counts.'),
+    .describe('A list of 3-5 suggested YouTube courses with titles, URLs, and estimated view/like counts.'),
   futureGrowthOpportunities: z
-    .string()
-    .describe('Identified future growth opportunities for each career path.'),
-  roadmapImage: z.object({
-    url: z.string().describe('A data URI for a generated image that represents a roadmap for the career goal. The image should be abstract and visually appealing.'),
-    prompt: z.string().describe('The prompt used to generate the image.'),
-  }),
+    .array(z.string())
+    .describe('A list of 3-5 identified future growth opportunities for each career path.'),
 });
 export type CareerPathOutput = z.infer<typeof CareerPathOutputSchema>;
 
@@ -59,41 +55,19 @@ const generateCareerPathFlow = ai.defineFlow(
     outputSchema: CareerPathOutputSchema,
   },
   async input => {
-    const imagePrompt = `An abstract, conceptual, and visually stunning roadmap representing the journey to becoming an expert in "${input.careerGoals}". Use a digital art style with vibrant colors, interconnected nodes, and flowing lines to show progression. The background should be dark to make the colors pop.`;
+    const {output} = await ai.generate({
+      prompt: `You are an expert career counselor AI. Based on the user's career goals, provide a concise and actionable list of suggestions.
 
-    const [llmResponse, imageResponse] = await Promise.all([
-      ai.generate({
-        prompt: `You are an AI career counselor. Generate personalized career suggestions,
-        suggest relevant YouTube courses, and identify future growth
-        opportunities based on the student's career goals.
+User's Career Goals: "${input.careerGoals}"
 
-        For each course, provide a link to a real YouTube video and include a realistic (but generated) view and like count.
-
-        For example, if the career goal is "AIML", suggest specific YouTube courses related to Artificial Intelligence and Machine Learning.
-
-        Career Goals: ${input.careerGoals}
-
-        Provide the output in a structured JSON format.`,
-        output: {
-          schema: CareerPathOutputSchema.pick({
-            careerSuggestions: true,
-            courses: true,
-            futureGrowthOpportunities: true,
-          }),
-        },
-      }),
-      ai.generate({
-        model: 'googleai/imagen-4.0-fast-generate-001',
-        prompt: imagePrompt,
-      }),
-    ]);
-
-    return {
-      ...llmResponse.output!,
-      roadmapImage: {
-        url: imageResponse.media[0].url,
-        prompt: imagePrompt,
+1.  **Career Suggestions**: Provide a list of 3-5 specific and relevant career roles.
+2.  **Courses**: Suggest 3-5 real, high-quality YouTube courses that would be beneficial. For each course, provide the video title, a valid YouTube URL, and a realistic but generated view and like count (e.g., "1.5M views", "62K likes").
+3.  **Future Growth Opportunities**: List 3-5 key areas for future growth and skill development in this field.`,
+      output: {
+        schema: CareerPathOutputSchema,
       },
-    };
+    });
+
+    return output!;
   }
 );

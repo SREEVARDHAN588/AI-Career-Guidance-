@@ -17,27 +17,15 @@ import {
   Youtube,
   ThumbsUp,
   Eye,
-  Image as ImageIcon,
 } from 'lucide-react';
 import Link from 'next/link';
-import Image from 'next/image';
 
 type CareerResultsProps = {
   result: CareerPathOutput;
   onReset: () => void;
 };
 
-const parseList = (text: string) => {
-  return text
-    .split('\n')
-    .map((item) => item.replace(/^- /, '').trim())
-    .filter((item) => item !== '');
-};
-
 export function CareerResults({ result, onReset }: CareerResultsProps) {
-  const careerSuggestions = parseList(result.careerSuggestions);
-  const futureGrowth = parseList(result.futureGrowthOpportunities);
-
   return (
     <div className="max-w-5xl mx-auto animate-in fade-in-50 duration-500">
       <Button variant="outline" onClick={onReset} className="mb-8">
@@ -58,27 +46,6 @@ export function CareerResults({ result, onReset }: CareerResultsProps) {
       </Card>
       
       <div className="grid gap-8">
-        <Card>
-           <CardHeader>
-            <div className="flex items-center gap-3">
-              <ImageIcon className="w-6 h-6 text-primary" />
-              <CardTitle>Your Visual Roadmap</CardTitle>
-            </div>
-            <CardDescription>An AI-generated image representing your career journey.</CardDescription>
-          </CardHeader>
-          <CardContent>
-             <div className="relative aspect-video w-full overflow-hidden rounded-lg border">
-                <Image
-                  src={result.roadmapImage.url}
-                  alt="AI-generated career roadmap"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 800px"
-                />
-              </div>
-          </CardContent>
-        </Card>
-
         <Card>
           <CardHeader>
             <div className="flex items-center gap-3">
@@ -119,7 +86,7 @@ export function CareerResults({ result, onReset }: CareerResultsProps) {
           </CardHeader>
           <CardContent>
             <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
-              {careerSuggestions.map((suggestion, index) => (
+              {result.careerSuggestions.map((suggestion, index) => (
                 <li key={index}>{suggestion}</li>
               ))}
             </ul>
@@ -135,7 +102,7 @@ export function CareerResults({ result, onReset }: CareerResultsProps) {
           </CardHeader>
           <CardContent>
             <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
-              {futureGrowth.map((opp, index) => (
+              {result.futureGrowthOpportunities.map((opp, index) => (
                 <li key={index}>{opp}</li>
               ))}
             </ul>
