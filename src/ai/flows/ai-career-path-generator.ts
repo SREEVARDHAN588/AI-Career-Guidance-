@@ -30,10 +30,6 @@ const CareerPathInputSchema = z.object({
 export type CareerPathInput = z.infer<typeof CareerPathInputSchema>;
 
 const CareerPathOutputSchema = z.object({
-  roadmapImageUrl: z
-    .string()
-    .url()
-    .describe('A data URI of a generated roadmap image.'),
   careerSuggestions: z
     .array(z.string())
     .describe('A list of 3-5 personalized career suggestions.'),
@@ -59,31 +55,19 @@ const generateCareerPathFlow = ai.defineFlow(
     outputSchema: CareerPathOutputSchema,
   },
   async input => {
-    // Generate the roadmap image in parallel with the text-based suggestions.
-    const [structuredOutput, imageGeneration] = await Promise.all([
-      ai.generate({
-        prompt: `You are an expert career counselor AI. Based on the user's career goals, provide a concise and actionable list of suggestions.
+    const {output} = await ai.generate({
+      prompt: `You are an expert career counselor AI. Based on the user's career goals, provide a concise and actionable list of suggestions.
 
 User's Career Goals: "${input.careerGoals}"
 
 1.  **Career Suggestions**: Provide a list of 3-5 specific and relevant career roles.
 2.  **Courses**: Suggest 3-5 real, high-quality YouTube courses that would be beneficial. For each course, provide the video title, a valid YouTube URL, and a realistic but generated view and like count (e.g., "1.5M views", "62K likes").
 3.  **Future Growth Opportunities**: List 3-5 key areas for future growth and skill development in this field.`,
-        output: {
-          schema: CareerPathOutputSchema.omit({roadmapImageUrl: true}),
-        },
-      }),
-      ai.generate({
-        model: 'googleai/imagen-4.0-fast-generate-001',
-        prompt: `Create a visually appealing and conceptual roadmap diagram representing a career journey for someone interested in "${input.careerGoals}". Use abstract shapes, connecting lines, and icons related to learning, growth, and achievement. The style should be modern, clean, and inspiring, with a professional color palette. The image should not contain any text.`,
-      }),
-    ]);
+      output: {
+        schema: CareerPathOutputSchema,
+      },
+    });
 
-    const {output} = structuredOutput;
-
-    return {
-      ...output!,
-      roadmapImageUrl: imageGeneration.media.url,
-    };
+    return output!;
   }
 );

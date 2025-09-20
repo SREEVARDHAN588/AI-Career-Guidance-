@@ -46,21 +46,6 @@ export function CareerResults({ result, onReset }: CareerResultsProps) {
         </CardHeader>
       </Card>
       
-      {result.roadmapImageUrl && (
-        <Card className="mb-8">
-            <CardContent className="p-4">
-                 <Image
-                    src={result.roadmapImageUrl}
-                    alt="Your personalized career roadmap"
-                    width={1024}
-                    height={576}
-                    className="rounded-lg object-cover"
-                    data-ai-hint="roadmap diagram"
-                />
-            </CardContent>
-        </Card>
-      )}
-
       <div className="grid gap-8">
         <Card>
           <CardHeader>
