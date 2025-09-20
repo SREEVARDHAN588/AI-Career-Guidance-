@@ -22,8 +22,8 @@ type ProfileData = ReturnType<typeof getUserProfile>;
 export default function ProfilePage() {
   const { toast } = useToast();
   const [isEditing, setIsEditing] = useState(false);
-  const [profile, setProfile] = useState<ProfileData>(getUserProfile());
-  const [formData, setFormData] = useState<ProfileData>(profile);
+  const [profile, setProfile] = useState<ProfileData | null>(null);
+  const [formData, setFormData] = useState<ProfileData | null>(null);
   const [newSkill, setNewSkill] = useState('');
 
   useEffect(() => {
@@ -36,6 +36,7 @@ export default function ProfilePage() {
 
   const handleUpdateProfile = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!formData) return;
     updateUserProfile(formData);
     setProfile(formData); // Update the read-only view
     setIsEditing(false);
@@ -47,31 +48,38 @@ export default function ProfilePage() {
 
   const handleCancel = () => {
     setIsEditing(false);
-    setFormData(profile); // Reset form to last saved state
+    if(profile) {
+      setFormData(profile); // Reset form to last saved state
+    }
   };
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { id, value } = e.target;
-    setFormData((prev) => ({ ...prev, [id]: value }));
+    setFormData((prev) => (prev ? { ...prev, [id]: value } : null));
   };
 
   const handleAddSkill = () => {
-    if (newSkill && !formData.skills.includes(newSkill)) {
-      setFormData((prev) => ({ ...prev, skills: [...prev.skills, newSkill] }));
+    if (newSkill && formData && !formData.skills.includes(newSkill)) {
+      setFormData((prev) => (prev ? { ...prev, skills: [...prev.skills, newSkill] } : null));
       setNewSkill('');
     }
   };
 
   const handleRemoveSkill = (skillToRemove: string) => {
-    setFormData((prev) => ({
+    setFormData((prev) => (
+      prev ? {
       ...prev,
       skills: prev.skills.filter((skill) => skill !== skillToRemove),
-    }));
+    } : null));
   };
   
   const currentProfile = isEditing ? formData : profile;
+  
+  if (!currentProfile) {
+    return null; // Or a loading spinner
+  }
 
   return (
     <div className="flex-1 w-full bg-muted/40">
@@ -112,17 +120,17 @@ export default function ProfilePage() {
                 <div className="grid md:grid-cols-2 gap-6">
                   <div className="grid gap-2">
                     <Label htmlFor="firstName">First Name</Label>
-                    <Input id="firstName" value={formData.firstName} onChange={handleInputChange} />
+                    <Input id="firstName" value={formData?.firstName || ''} onChange={handleInputChange} />
                   </div>
                   <div className="grid gap-2">
                     <Label htmlFor="lastName">Last Name</Label>
-                    <Input id="lastName" value={formData.lastName} onChange={handleInputChange} />
+                    <Input id="lastName" value={formData?.lastName || ''} onChange={handleInputChange} />
                   </div>
                 </div>
 
                 <div className="grid gap-2">
                   <Label htmlFor="email">Email</Label>
-                  <Input id="email" type="email" value={formData.email} onChange={handleInputChange} />
+                  <Input id="email" type="email" value={formData?.email || ''} onChange={handleInputChange} />
                 </div>
                 
                 <hr className="my-6" />
@@ -131,7 +139,7 @@ export default function ProfilePage() {
                   <Label htmlFor="careerGoals">Career Goals</Label>
                   <Textarea
                     id="careerGoals"
-                    value={formData.careerGoals}
+                    value={formData?.careerGoals || ''}
                     onChange={handleInputChange}
                   />
                 </div>
@@ -151,7 +159,7 @@ export default function ProfilePage() {
                     </Button>
                   </div>
                   <div className="flex flex-wrap gap-2 mt-2">
-                    {formData.skills.map((skill) => (
+                    {formData?.skills.map((skill) => (
                       <Badge key={skill} variant="secondary" className="flex items-center gap-1">
                         {skill}
                         <button

@@ -21,11 +21,13 @@ import { analyzeProgressAction } from '@/lib/actions';
 import { Skeleton } from '@/components/ui/skeleton';
 import { getUserProfile } from '@/lib/user-profile';
 
+type UserProfile = ReturnType<typeof getUserProfile>;
+
 export default function DashboardPage() {
   const [progress, setProgress] = useState(0);
   const [progressFeedback, setProgressFeedback] = useState("Analyzing your profile...");
   const [isLoading, setIsLoading] = useState(true);
-  const [userProfile, setUserProfile] = useState(getUserProfile());
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
 
   useEffect(() => {
     // This effect ensures that if the profile is updated on another page,
@@ -34,13 +36,11 @@ export default function DashboardPage() {
   }, []);
 
 
-  const { careerGoal, skills, careerGoals } = userProfile;
-  
-  const upcomingSessions = [
-    { mentor: 'Dr. Evelyn Reed', topic: 'AI Ethics', date: '2024-08-15' },
-  ];
-
   useEffect(() => {
+    if (!userProfile) return;
+
+    const { skills, careerGoals } = userProfile;
+    
     async function getProgress() {
       setIsLoading(true);
       // Use careerGoals from the user's profile
@@ -56,7 +56,13 @@ export default function DashboardPage() {
     }
     
     getProgress();
-  }, [careerGoals, skills]);
+  }, [userProfile]);
+
+  const upcomingSessions = [
+    { mentor: 'Dr. Evelyn Reed', topic: 'AI Ethics', date: '2024-08-15' },
+  ];
+
+  const skills = userProfile?.skills || [];
 
 
   return (
@@ -80,7 +86,7 @@ export default function DashboardPage() {
               <TrendingUp className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              {isLoading ? (
+              {isLoading || !userProfile ? (
                 <>
                   <Skeleton className="h-8 w-1/4 mb-1" />
                   <Skeleton className="h-4 w-3/4" />

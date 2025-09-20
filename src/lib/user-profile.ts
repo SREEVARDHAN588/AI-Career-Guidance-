@@ -8,7 +8,6 @@ const defaultProfile = {
   firstName: 'Alex',
   lastName: 'Doe',
   email: 'alex.doe@example.com',
-  careerGoal: 'To become a full-stack web developer.',
   skills: ['JavaScript', 'React', 'Node.js'],
   careerGoals: 'To become a full-stack web developer.',
 };
