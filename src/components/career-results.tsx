@@ -59,22 +59,6 @@ export function CareerResults({ result, onReset }: CareerResultsProps) {
         <Card>
           <CardHeader>
             <div className="flex items-center gap-3">
-              <Briefcase className="w-6 h-6 text-primary" />
-              <CardTitle>Career Suggestions</CardTitle>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
-              {careerSuggestions.map((suggestion, index) => (
-                <li key={index}>{suggestion}</li>
-              ))}
-            </ul>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <div className="flex items-center gap-3">
               <GraduationCap className="w-6 h-6 text-primary" />
               <CardTitle>Recommended Courses for Free</CardTitle>
             </div>
@@ -100,6 +84,22 @@ export function CareerResults({ result, onReset }: CareerResultsProps) {
                 </div>
               ))}
             </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <div className="flex items-center gap-3">
+              <Briefcase className="w-6 h-6 text-primary" />
+              <CardTitle>Career Suggestions</CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
+              {careerSuggestions.map((suggestion, index) => (
+                <li key={index}>{suggestion}</li>
+              ))}
+            </ul>
           </CardContent>
         </Card>
 
