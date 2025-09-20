@@ -15,6 +15,13 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
+const CourseSchema = z.object({
+  title: z.string().describe('The title of the YouTube course video.'),
+  youtubeUrl: z.string().url().describe('The URL of the YouTube video.'),
+  views: z.string().describe('The number of views, e.g., "1.2M views".'),
+  likes: z.string().describe('The number of likes, e.g., "45K likes".'),
+});
+
 const CareerPathInputSchema = z.object({
   careerGoals: z
     .string()
@@ -26,11 +33,9 @@ const CareerPathOutputSchema = z.object({
   careerSuggestions: z
     .string()
     .describe('A list of personalized career suggestions.'),
-  learningPaths: z
-    .string()
-    .describe(
-      'A detailed learning path for each career suggestion, including specific courses.'
-    ),
+  courses: z
+    .array(CourseSchema)
+    .describe('A list of suggested YouTube courses with titles, URLs, and estimated view/like counts.'),
   futureGrowthOpportunities: z
     .string()
     .describe('Identified future growth opportunities for each career path.'),
@@ -48,14 +53,16 @@ const careerPathPrompt = ai.definePrompt({
   input: {schema: CareerPathInputSchema},
   output: {schema: CareerPathOutputSchema},
   prompt: `You are an AI career counselor. Generate personalized career suggestions,
-    learning paths with specific course suggestions, and identify future growth
+    suggest relevant YouTube courses, and identify future growth
     opportunities based on the student's career goals.
 
-    For example, if the career goal is "AIML", suggest specific courses related to Artificial Intelligence and Machine Learning.
+    For each course, provide a link to a real YouTube video and include a realistic (but generated) view and like count.
+
+    For example, if the career goal is "AIML", suggest specific YouTube courses related to Artificial Intelligence and Machine Learning.
 
     Career Goals: {{{careerGoals}}}
 
-    Provide the output in a structured format.`,
+    Provide the output in the structured format required.`,
 });
 
 const generateCareerPathFlow = ai.defineFlow(

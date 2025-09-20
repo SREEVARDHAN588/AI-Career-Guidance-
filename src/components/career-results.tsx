@@ -14,7 +14,11 @@ import {
   GraduationCap,
   ArrowLeft,
   TrendingUp,
+  Youtube,
+  ThumbsUp,
+  Eye,
 } from 'lucide-react';
+import Link from 'next/link';
 
 type CareerResultsProps = {
   result: CareerPathOutput;
@@ -30,7 +34,6 @@ const parseList = (text: string) => {
 
 export function CareerResults({ result, onReset }: CareerResultsProps) {
   const careerSuggestions = parseList(result.careerSuggestions);
-  const learningPaths = parseList(result.learningPaths);
   const futureGrowth = parseList(result.futureGrowthOpportunities);
 
   return (
@@ -73,15 +76,30 @@ export function CareerResults({ result, onReset }: CareerResultsProps) {
           <CardHeader>
             <div className="flex items-center gap-3">
               <GraduationCap className="w-6 h-6 text-primary" />
-              <CardTitle>Learning Paths</CardTitle>
+              <CardTitle>Recommended Courses</CardTitle>
             </div>
           </CardHeader>
           <CardContent>
-            <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
-              {learningPaths.map((path, index) => (
-                <li key={index}>{path}</li>
+            <div className="space-y-4">
+              {result.courses.map((course, index) => (
+                <div key={index} className="flex flex-col sm:flex-row items-start gap-4 p-4 border rounded-lg">
+                  <Youtube className="w-10 h-10 text-red-500 mt-1 shrink-0" />
+                  <div className="flex-1">
+                    <Link href={course.youtubeUrl} target="_blank" rel="noopener noreferrer" className="font-semibold hover:underline">
+                        {course.title}
+                    </Link>
+                    <div className="flex items-center gap-4 text-sm text-muted-foreground mt-2">
+                       <span className="flex items-center gap-1.5">
+                        <Eye className="w-4 h-4" /> {course.views}
+                      </span>
+                      <span className="flex items-center gap-1.5">
+                        <ThumbsUp className="w-4 h-4" /> {course.likes}
+                      </span>
+                    </div>
+                  </div>
+                </div>
               ))}
-            </ul>
+            </div>
           </CardContent>
         </Card>
 
