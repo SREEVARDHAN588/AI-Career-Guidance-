@@ -9,7 +9,7 @@ export default function HomePage() {
             Shape Your Career With Confidence
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-            Discover your strengths, connect with expert mentors, and unlock a
+            Discover your strengths, find your next role, and unlock a
             personalized path to success.
           </p>
         </section>

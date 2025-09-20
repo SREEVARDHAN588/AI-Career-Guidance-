@@ -23,19 +23,22 @@ import {
 import {
   generateCareerPathAction,
   generateRoadmapAction,
+  searchJobsAction,
 } from '@/lib/actions';
 import { type CareerPathOutput } from '@/ai/flows/ai-career-path-generator';
 import { type RoadmapOutput } from '@/ai/flows/ai-roadmap-generator';
-import { Loader2, GitMerge } from 'lucide-react';
+import { type JobSearcherOutput } from '@/ai/flows/ai-job-searcher';
+import { Loader2, GitMerge, Search } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 const formSchema = z.object({
-  careerGoals: z.string().min(10, 'Please describe your career goals.'),
+  careerGoals: z.string().min(10, 'Please describe your career goals or desired job title.'),
 });
 
 type CareerFormProps = {
   setCareerResult: (result: CareerPathOutput) => void;
   setRoadmapResult: (result: RoadmapOutput) => void;
+  setJobSearchResult: (result: JobSearcherOutput) => void;
   setIsLoading: (isLoading: boolean) => void;
   isLoading: boolean;
 };
@@ -43,6 +46,7 @@ type CareerFormProps = {
 export function CareerForm({
   setCareerResult,
   setRoadmapResult,
+  setJobSearchResult,
   setIsLoading,
   isLoading,
 }: CareerFormProps) {
@@ -94,13 +98,35 @@ export function CareerForm({
     }
   }
 
+  async function onJobSearchSubmit() {
+    const { careerGoals } = form.getValues();
+    if (!careerGoals || careerGoals.length < 10) {
+      form.trigger('careerGoals');
+      return;
+    }
+
+    setIsLoading(true);
+    const result = await searchJobsAction({ jobTitle: careerGoals });
+    setIsLoading(false);
+
+    if (result.success && result.data) {
+        setJobSearchResult(result.data);
+    } else {
+        toast({
+            variant: 'destructive',
+            title: 'An error occurred',
+            description:
+                result.error || 'Failed to search for jobs. Please try again.',
+        });
+    }
+  }
+
   return (
     <Card className="max-w-4xl mx-auto shadow-xl">
       <CardHeader>
-        <CardTitle className="text-2xl font-headline">Career Profile</CardTitle>
+        <CardTitle className="text-2xl font-headline">Find Your Path</CardTitle>
         <CardDescription>
-          Fill in your details below and let our AI find the perfect career path
-          for you.
+          Enter your career goal or desired job title to get started.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -114,10 +140,10 @@ export function CareerForm({
               name="careerGoals"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Career Goals</FormLabel>
+                  <FormLabel>Career Goal / Job Title</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="e.g., I want to become a product manager in a tech company..."
+                      placeholder="e.g., 'Product Manager in a tech company' or 'Software Engineer'"
                       className="resize-none"
                       {...field}
                     />
@@ -126,7 +152,7 @@ export function CareerForm({
                 </FormItem>
               )}
             />
-            <div className="flex flex-col gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <Button
                 type="submit"
                 disabled={isLoading}
@@ -136,7 +162,7 @@ export function CareerForm({
                 {isLoading ? (
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 ) : null}
-                {isLoading ? 'Generating...' : 'Get Started'}
+                {isLoading ? 'Generating...' : 'Get Career Path'}
               </Button>
               <Button
                 type="button"
@@ -147,7 +173,18 @@ export function CareerForm({
                 onClick={onRoadmapSubmit}
               >
                 <GitMerge className="mr-2 h-4 w-4" />
-                {isLoading ? 'Generating...' : 'Roadmap'}
+                {isLoading ? 'Generating...' : 'Find Roadmaps'}
+              </Button>
+              <Button
+                type="button"
+                variant="secondary"
+                disabled={isLoading}
+                className="w-full"
+                size="lg"
+                onClick={onJobSearchSubmit}
+              >
+                <Search className="mr-2 h-4 w-4" />
+                {isLoading ? 'Searching...' : 'Search Jobs'}
               </Button>
             </div>
           </form>

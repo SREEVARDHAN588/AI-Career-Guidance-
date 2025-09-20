@@ -20,6 +20,12 @@ import {
   type SkillSuggesterInput,
   type SkillSuggesterOutput,
 } from '@/ai/flows/ai-skill-suggester';
+import {
+  searchJobs,
+  type JobSearcherInput,
+  type JobSearcherOutput,
+} from '@/ai/flows/ai-job-searcher';
+
 
 type ActionResult<T> = {
   success: boolean;
@@ -85,4 +91,19 @@ export async function suggestSkillsAction(
       error: 'An unexpected error occurred while suggesting skills. Please try again later.',
     };
   }
+}
+
+export async function searchJobsAction(
+    input: JobSearcherInput
+): Promise<ActionResult<JobSearcherOutput>> {
+    try {
+        const output = await searchJobs(input);
+        return { success: true, data: output };
+    } catch (error) {
+        console.error('Error searching jobs:', error);
+        return {
+            success: false,
+            error: 'An unexpected error occurred while searching for jobs. Please try again later.',
+        };
+    }
 }
