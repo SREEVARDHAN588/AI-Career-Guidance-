@@ -15,36 +15,35 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { User, Edit, Save, X, Plus } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { userProfile, updateUserProfile } from '@/lib/user-profile';
 
-type ProfileData = {
-  firstName: string;
-  lastName: string;
-  email: string;
-  careerGoals: string;
-  skills: string[];
-};
+type ProfileData = typeof userProfile;
 
 export default function ProfilePage() {
   const { toast } = useToast();
   const [isEditing, setIsEditing] = useState(false);
-  const [profileData, setProfileData] = useState<ProfileData>({
-    firstName: 'Max',
-    lastName: 'Robinson',
-    email: 'm@example.com',
-    careerGoals: 'To become a Data Scientist specializing in Natural Language Processing.',
-    skills: ['Python', 'Data Analysis', 'Machine Learning', 'SQL', 'Problem Solving'],
-  });
-  const [formData, setFormData] = useState<ProfileData>(profileData);
+  // This local state now manages the form data while editing
+  const [formData, setFormData] = useState<ProfileData>({ ...userProfile });
   const [newSkill, setNewSkill] = useState('');
 
   const handleUpdateProfile = (e: React.FormEvent) => {
     e.preventDefault();
-    setProfileData(formData);
+    // Update the shared profile data
+    updateUserProfile(formData);
     setIsEditing(false);
     toast({
       title: 'Profile Updated',
       description: 'Your information has been successfully saved.',
     });
+    // Force a re-render to show the updated data in read-only mode,
+    // though state management libraries would handle this better.
+    setFormData({ ...formData });
+  };
+
+  const handleCancel = () => {
+    setIsEditing(false);
+    // Reset form data to the original shared profile data
+    setFormData({ ...userProfile });
   };
 
   const handleInputChange = (
@@ -67,6 +66,8 @@ export default function ProfilePage() {
       skills: prev.skills.filter((skill) => skill !== skillToRemove),
     }));
   };
+  
+  const currentProfile = isEditing ? formData : userProfile;
 
   return (
     <div className="flex-1 w-full bg-muted/40">
@@ -166,7 +167,7 @@ export default function ProfilePage() {
                     <Save className="mr-2" />
                     Save Changes
                   </Button>
-                  <Button type="button" variant="outline" className="w-full" size="lg" onClick={() => { setIsEditing(false); setFormData(profileData); }}>
+                  <Button type="button" variant="outline" className="w-full" size="lg" onClick={handleCancel}>
                     Cancel
                   </Button>
                 </div>
@@ -176,26 +177,26 @@ export default function ProfilePage() {
                  <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <Label>First Name</Label>
-                    <p className="text-muted-foreground">{profileData.firstName}</p>
+                    <p className="text-muted-foreground">{currentProfile.firstName}</p>
                   </div>
                   <div>
                     <Label>Last Name</Label>
-                    <p className="text-muted-foreground">{profileData.lastName}</p>
+                    <p className="text-muted-foreground">{currentProfile.lastName}</p>
                   </div>
                  </div>
                  <div>
                     <Label>Email</Label>
-                    <p className="text-muted-foreground">{profileData.email}</p>
+                    <p className="text-muted-foreground">{currentProfile.email}</p>
                  </div>
                  <hr className="my-6" />
                  <div>
                    <Label>Career Goals</Label>
-                   <p className="text-muted-foreground whitespace-pre-wrap">{profileData.careerGoals}</p>
+                   <p className="text-muted-foreground whitespace-pre-wrap">{currentProfile.careerGoals}</p>
                  </div>
                  <div>
                    <Label>Skills</Label>
                    <div className="flex flex-wrap gap-2 mt-2">
-                    {profileData.skills.map((skill) => (
+                    {currentProfile.skills.map((skill) => (
                       <Badge key={skill} variant="default" style={{ backgroundColor: 'hsl(var(--accent))', color: 'hsl(var(--accent-foreground))' }}>
                         {skill}
                       </Badge>
