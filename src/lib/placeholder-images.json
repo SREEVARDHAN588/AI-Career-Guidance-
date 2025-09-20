@@ -25,6 +25,30 @@
       "imageHint": "senior expert"
     },
     {
+      "id": "mentor5",
+      "description": "Portrait of a DevOps engineer.",
+      "imageUrl": "https://picsum.photos/seed/mentor5/200/200",
+      "imageHint": "devops engineer"
+    },
+    {
+      "id": "mentor6",
+      "description": "Portrait of a female product manager.",
+      "imageUrl": "https://picsum.photos/seed/mentor6/200/200",
+      "imageHint": "product manager"
+    },
+    {
+      "id": "mentor7",
+      "description": "Portrait of a male mobile developer.",
+      "imageUrl": "https://picsum.photos/seed/mentor7/200/200",
+      "imageHint": "mobile developer"
+    },
+    {
+      "id": "mentor8",
+      "description": "Portrait of a female game developer.",
+      "imageUrl": "https://picsum.photos/seed/mentor8/200/200",
+      "imageHint": "game developer"
+    },
+    {
       "id": "course1",
       "description": "Abstract image representing data science.",
       "imageUrl": "https://picsum.photos/seed/course1/400/225",
