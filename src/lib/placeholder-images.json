@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "mentor1",
+      "description": "Portrait of a smiling professional woman.",
+      "imageUrl": "https://picsum.photos/seed/mentor1/200/200",
+      "imageHint": "professional woman"
+    },
+    {
+      "id": "mentor2",
+      "description": "Portrait of a professional man with glasses.",
+      "imageUrl": "https://picsum.photos/seed/mentor2/200/200",
+      "imageHint": "professional man"
+    },
+    {
+      "id": "mentor3",
+      "description": "Headshot of a friendly-looking person.",
+      "imageUrl": "https://picsum.photos/seed/mentor3/200/200",
+      "imageHint": "friendly person"
+    },
+    {
+      "id": "mentor4",
+      "description": "Portrait of a senior expert in a suit.",
+      "imageUrl": "https://picsum.photos/seed/mentor4/200/200",
+      "imageHint": "senior expert"
+    },
+    {
+      "id": "course1",
+      "description": "Abstract image representing data science.",
+      "imageUrl": "https://picsum.photos/seed/course1/400/225",
+      "imageHint": "data science"
+    },
+    {
+      "id": "course2",
+      "description": "Abstract image representing cloud architecture.",
+      "imageUrl": "https://picsum.photos/seed/course2/400/225",
+      "imageHint": "cloud architecture"
+    },
+    {
+      "id": "course3",
+      "description": "Abstract image representing cybersecurity.",
+      "imageUrl": "https://picsum.photos/seed/course3/400/225",
+      "imageHint": "cybersecurity"
+    }
+  ]
 }
