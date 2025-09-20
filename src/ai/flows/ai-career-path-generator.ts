@@ -61,7 +61,7 @@ const generateCareerPathFlow = ai.defineFlow(
 User's Career Goals: "${input.careerGoals}"
 
 1.  **Career Suggestions**: Provide a list of 3-5 specific and relevant career roles.
-2.  **Courses**: Suggest 3-5 real, high-quality YouTube courses that would be beneficial. For each course, provide the video title, a valid YouTube URL, and a realistic but generated view and like count (e.g., "1.5M views", "62K likes").
+2.  **Courses**: Suggest 3-5 real, high-quality YouTube courses that would be beneficial. For each course, provide the video title, a valid YouTube URL, and a realistic but generated view and like count (e.g., "1.5M views", "62K likes"). IMPORTANT: The youtubeUrl MUST be a real, working, publicly accessible YouTube video URL. If you cannot find any real videos, return an empty array for this field.
 3.  **Future Growth Opportunities**: List 3-5 key areas for future growth and skill development in this field.`,
       output: {
         schema: CareerPathOutputSchema,

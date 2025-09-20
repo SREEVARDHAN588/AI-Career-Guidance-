@@ -66,7 +66,7 @@ User's Current Skills: ${input.currentSkills.join(', ')}
 
 1.  **Analyze**: Compare the user's current skills to what is required for their career goal.
 2.  **Recommend Skills**: Identify 3-5 of the most important skills the user is missing. For each skill, provide a brief reason why it's crucial.
-3.  **Suggest Courses**: For each recommended skill, find 3-5 real, high-quality YouTube courses to learn it. Provide the video title, a valid YouTube URL, and a realistic but generated view and like count (e.g., "1.5M views", "62K likes").`,
+3.  **Suggest Courses**: For each recommended skill, find 3-5 real, high-quality YouTube courses to learn it. Provide the video title, a valid YouTube URL, and a realistic but generated view and like count (e.g., "1.5M views", "62K likes"). IMPORTANT: The youtubeUrl MUST be a real, working, publicly accessible YouTube video URL. If you cannot find any real videos, return an empty array for the courses.`,
       output: {
         schema: SkillSuggesterOutputSchema,
       },
