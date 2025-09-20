@@ -60,7 +60,7 @@ export default function MentorsPage() {
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     const lowerCaseQuery = searchQuery.toLowerCase();
-    const filteredMentors = recommendedMentors.filter(
+    const filteredMentors = allMentors.filter(
       (mentor) =>
         mentor.name.toLowerCase().includes(lowerCaseQuery) ||
         mentor.specialties.some((spec) =>
