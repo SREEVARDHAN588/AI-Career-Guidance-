@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { questions as initialQuestions, mentors } from '@/lib/mock-data';
 import type { Question } from '@/lib/types';
-import { Send, Clock } from 'lucide-react';
+import { Send, Clock, X } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { getUserProfile } from '@/lib/user-profile';
 
@@ -50,6 +50,14 @@ export default function QandAPage() {
     toast({
       title: 'Question Posted!',
       description: "Mentors have been notified and will answer shortly.",
+    });
+  };
+
+  const handleDeleteQuestion = (questionId: string) => {
+    setQuestions(questions.filter(q => q.id !== questionId));
+    toast({
+      title: 'Question Deleted',
+      description: 'Your question has been removed from the forum.',
     });
   };
 
@@ -90,7 +98,18 @@ export default function QandAPage() {
         <div className="max-w-3xl mx-auto space-y-8">
           {questions.map((q) => (
             <Card key={q.id}>
-              <CardHeader>
+              <CardHeader className="relative">
+                {q.author.includes('(You)') && (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="absolute top-2 right-2 h-6 w-6"
+                    onClick={() => handleDeleteQuestion(q.id)}
+                  >
+                    <X className="h-4 w-4" />
+                    <span className="sr-only">Delete question</span>
+                  </Button>
+                )}
                 <div className="flex items-start gap-4">
                   <Avatar>
                     <AvatarFallback>{q.author.charAt(0)}</AvatarFallback>
