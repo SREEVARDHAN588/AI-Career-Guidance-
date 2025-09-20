@@ -27,7 +27,7 @@ const RecommendedSkillSchema = z.object({
   reason: z.string().describe('A brief reason why this skill is important for the career goal.'),
   courses: z
     .array(CourseSchema)
-    .describe('A list of 1-2 suggested YouTube courses for learning this skill.'),
+    .describe('A list of 3-5 suggested YouTube courses for learning this skill.'),
 });
 
 const SkillSuggesterInputSchema = z.object({
@@ -66,7 +66,7 @@ User's Current Skills: ${input.currentSkills.join(', ')}
 
 1.  **Analyze**: Compare the user's current skills to what is required for their career goal.
 2.  **Recommend Skills**: Identify 3-5 of the most important skills the user is missing. For each skill, provide a brief reason why it's crucial.
-3.  **Suggest Courses**: For each recommended skill, find 1-2 real, high-quality YouTube courses to learn it. Provide the video title, a valid YouTube URL, and a realistic but generated view and like count (e.g., "1.5M views", "62K likes").`,
+3.  **Suggest Courses**: For each recommended skill, find 3-5 real, high-quality YouTube courses to learn it. Provide the video title, a valid YouTube URL, and a realistic but generated view and like count (e.g., "1.5M views", "62K likes").`,
       output: {
         schema: SkillSuggesterOutputSchema,
       },
