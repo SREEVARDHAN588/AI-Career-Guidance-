@@ -7,13 +7,11 @@ import { Button } from '@/components/ui/button';
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import {
   Card,
@@ -22,8 +20,12 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { generateCareerPathAction } from '@/lib/actions';
+import {
+  generateCareerPathAction,
+  generateRoadmapAction,
+} from '@/lib/actions';
 import { type CareerPathOutput } from '@/ai/flows/ai-career-path-generator';
+import { type RoadmapOutput } from '@/ai/flows/ai-roadmap-generator';
 import { Loader2, GitMerge } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
@@ -32,13 +34,15 @@ const formSchema = z.object({
 });
 
 type CareerFormProps = {
-  setResult: (result: CareerPathOutput) => void;
+  setCareerResult: (result: CareerPathOutput) => void;
+  setRoadmapResult: (result: RoadmapOutput) => void;
   setIsLoading: (isLoading: boolean) => void;
   isLoading: boolean;
 };
 
 export function CareerForm({
-  setResult,
+  setCareerResult,
+  setRoadmapResult,
   setIsLoading,
   isLoading,
 }: CareerFormProps) {
@@ -50,19 +54,42 @@ export function CareerForm({
     },
   });
 
-  async function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onGetStartedSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
     const result = await generateCareerPathAction(values);
     setIsLoading(false);
 
     if (result.success && result.data) {
-      setResult(result.data);
+      setCareerResult(result.data);
     } else {
       toast({
         variant: 'destructive',
         title: 'An error occurred',
         description:
           result.error || 'Failed to generate career path. Please try again.',
+      });
+    }
+  }
+
+  async function onRoadmapSubmit() {
+    const { careerGoals } = form.getValues();
+    if (!careerGoals || careerGoals.length < 10) {
+      form.trigger('careerGoals');
+      return;
+    }
+
+    setIsLoading(true);
+    const result = await generateRoadmapAction({ careerGoals });
+    setIsLoading(false);
+
+    if (result.success && result.data) {
+      setRoadmapResult(result.data);
+    } else {
+      toast({
+        variant: 'destructive',
+        title: 'An error occurred',
+        description:
+          result.error || 'Failed to generate roadmap. Please try again.',
       });
     }
   }
@@ -78,7 +105,10 @@ export function CareerForm({
       </CardHeader>
       <CardContent>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+          <form
+            onSubmit={form.handleSubmit(onGetStartedSubmit)}
+            className="space-y-8"
+          >
             <FormField
               control={form.control}
               name="careerGoals"
@@ -106,17 +136,18 @@ export function CareerForm({
                 {isLoading ? (
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 ) : null}
-                {isLoading ? 'Generating Your Path...' : 'Get Started'}
+                {isLoading ? 'Generating...' : 'Get Started'}
               </Button>
               <Button
-                type="submit"
+                type="button"
                 variant="secondary"
                 disabled={isLoading}
                 className="w-full"
                 size="lg"
+                onClick={onRoadmapSubmit}
               >
                 <GitMerge className="mr-2 h-4 w-4" />
-                Roadmap
+                {isLoading ? 'Generating...' : 'Roadmap'}
               </Button>
             </div>
           </form>

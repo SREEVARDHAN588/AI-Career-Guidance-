@@ -5,25 +5,44 @@ import {
   type CareerPathInput,
   type CareerPathOutput,
 } from '@/ai/flows/ai-career-path-generator';
+import {
+  generateRoadmap,
+  type RoadmapInput,
+  type RoadmapOutput,
+} from '@/ai/flows/ai-roadmap-generator';
 
-type ActionResult = {
+type ActionResult<T> = {
   success: boolean;
-  data?: CareerPathOutput;
+  data?: T;
   error?: string;
 };
 
 export async function generateCareerPathAction(
   input: CareerPathInput
-): Promise<ActionResult> {
+): Promise<ActionResult<CareerPathOutput>> {
   try {
     const output = await generateCareerPath(input);
     return { success: true, data: output };
   } catch (error) {
     console.error('Error generating career path:', error);
-    // In a real app, you would log this error to a monitoring service.
     return {
       success: false,
       error: 'An unexpected error occurred while generating your career path. Please try again later.',
+    };
+  }
+}
+
+export async function generateRoadmapAction(
+  input: RoadmapInput
+): Promise<ActionResult<RoadmapOutput>> {
+  try {
+    const output = await generateRoadmap(input);
+    return { success: true, data: output };
+  } catch (error) {
+    console.error('Error generating roadmap:', error);
+    return {
+      success: false,
+      error: 'An unexpected error occurred while generating your roadmap. Please try again later.',
     };
   }
 }
