@@ -28,7 +28,9 @@ const CareerPathOutputSchema = z.object({
     .describe('A list of personalized career suggestions.'),
   learningPaths: z
     .string()
-    .describe('A detailed learning path for each career suggestion.'),
+    .describe(
+      'A detailed learning path for each career suggestion, including specific courses.'
+    ),
   futureGrowthOpportunities: z
     .string()
     .describe('Identified future growth opportunities for each career path.'),
@@ -46,8 +48,10 @@ const careerPathPrompt = ai.definePrompt({
   input: {schema: CareerPathInputSchema},
   output: {schema: CareerPathOutputSchema},
   prompt: `You are an AI career counselor. Generate personalized career suggestions,
-    learning paths, and identify future growth opportunities based on the
-    student's career goals.
+    learning paths with specific course suggestions, and identify future growth
+    opportunities based on the student's career goals.
+
+    For example, if the career goal is "AIML", suggest specific courses related to Artificial Intelligence and Machine Learning.
 
     Career Goals: {{{careerGoals}}}
 
